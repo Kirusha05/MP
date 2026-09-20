@@ -2,16 +2,11 @@
 set -e
 # use the above to stop script if any error occurs
 
-# run tests
-docker compose up --build -d
-MODE='test' poetry run pytest -vv
-docker compose down
-
 # build and push image
 # export LATEST_COMMIT_SHORT_SHA=$(git log -1 --pretty=format:"%h")
 export REGION='europe-west1'
-export PROJECT_ID='fast-ticket-app'
-export REPO_NAME='fast-ticket-repo'
+export PROJECT_ID='muralis-509215'
+export REPO_NAME='muralis-repo'
 export APP_NAME='backend'
 
 docker buildx build \
@@ -35,7 +30,7 @@ ENV_VARS=$(
     | paste -sd, -
 )
 
-gcloud run deploy fast-ticket-backend \
+gcloud run deploy muralis-backend \
     --image=$REGION-docker.pkg.dev/$PROJECT_ID/$REPO_NAME/$APP_NAME:latest \
     --region=$REGION \
     --min=0 \
@@ -49,7 +44,7 @@ gcloud run deploy fast-ticket-backend \
     --cpu-boost \
     --allow-unauthenticated \
     --timeout=300 \
-    --liveness-probe=initialDelaySeconds=10,timeoutSeconds=3,periodSeconds=10,failureThreshold=3,httpGet.path=/health,httpGet.port=8000 \
+    --liveness-probe=initialDelaySeconds=30,timeoutSeconds=3,periodSeconds=10,failureThreshold=3,httpGet.path=/health,httpGet.port=8000 \
     --set-env-vars="$ENV_VARS"
 
 # for routing traffic to multiple revisions

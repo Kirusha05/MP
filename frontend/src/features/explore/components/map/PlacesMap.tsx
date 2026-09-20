@@ -1,17 +1,21 @@
 import { useEffect, useRef } from "react";
-import * as maplibregl from "maplibre-gl";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
-  Landmark,
-  Building2,
-  Wrench,
-  GraduationCap,
-  type LucideIcon,
+    Landmark,
+    Building2,
+    Wrench,
+    GraduationCap,
+    type LucideIcon,
 } from "lucide-react";
 
-import "maplibre-gl/dist/maplibre-gl.css";
 import { useGetPlaces } from "../../hooks/useGetPlaces";
 import type { Place } from "../../types";
+
+import * as maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+
+maplibregl.setWorkerUrl(workerUrl);
 
 type PlaceCategory = "muzeu" | "bank" | "repair" | "school" | "conac";
 

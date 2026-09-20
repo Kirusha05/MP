@@ -5,8 +5,8 @@ set -e
 # build and push image
 # export LATEST_COMMIT_SHORT_SHA=$(git log -1 --pretty=format:"%h")
 export REGION='europe-west1'
-export PROJECT_ID='fast-ticket-app'
-export REPO_NAME='fast-ticket-repo'
+export PROJECT_ID='muralis-509215'
+export REPO_NAME='muralis-repo'
 export APP_NAME='frontend'
 
 docker buildx build \
@@ -23,7 +23,7 @@ docker push $REGION-docker.pkg.dev/$PROJECT_ID/$REPO_NAME/$APP_NAME:latest
 # https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy
 # --max: The maximum number of container instances to run for this Service
 # --max-instances: The maximum number of container instances for this Revision to run or 'default' to remove
-gcloud run deploy fast-ticket-frontend \
+gcloud run deploy muralis-frontend \
     --image=$REGION-docker.pkg.dev/$PROJECT_ID/$REPO_NAME/$APP_NAME:latest \
     --region=$REGION \
     --min=0 \
