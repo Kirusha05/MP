@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects_.$projectId'
 import { Route as ProjectsCreateRouteImport } from './routes/projects_.create'
@@ -17,6 +18,11 @@ import { Route as ProjectsCreateRouteImport } from './routes/projects_.create'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -37,12 +43,14 @@ const ProjectsCreateRoute = ProjectsCreateRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
   '/projects': typeof ProjectsRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/projects/create': typeof ProjectsCreateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
   '/projects': typeof ProjectsRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/projects/create': typeof ProjectsCreateRoute
@@ -50,18 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
   '/projects': typeof ProjectsRoute
   '/projects_/$projectId': typeof ProjectsProjectIdRoute
   '/projects_/create': typeof ProjectsCreateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/projects' | '/projects/$projectId' | '/projects/create'
+  fullPaths:
+    '/' | '/explore' | '/projects' | '/projects/$projectId' | '/projects/create'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/projects' | '/projects/$projectId' | '/projects/create'
+  to:
+    '/' | '/explore' | '/projects' | '/projects/$projectId' | '/projects/create'
   id:
     | '__root__'
     | '/'
+    | '/explore'
     | '/projects'
     | '/projects_/$projectId'
     | '/projects_/create'
@@ -69,6 +81,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExploreRoute: typeof ExploreRoute
   ProjectsRoute: typeof ProjectsRoute
   ProjectsProjectIdRoute: typeof ProjectsProjectIdRoute
   ProjectsCreateRoute: typeof ProjectsCreateRoute
@@ -81,6 +94,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -109,6 +129,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExploreRoute: ExploreRoute,
   ProjectsRoute: ProjectsRoute,
   ProjectsProjectIdRoute: ProjectsProjectIdRoute,
   ProjectsCreateRoute: ProjectsCreateRoute,

@@ -30,7 +30,7 @@ function RootLayout() {
         <SidebarInset>
           <AppNavbar />
 
-          <main className="mt-16 flex-1 p-6">
+          <main className="mt-[7vh] flex-1">
             <Outlet />
           </main>
           <Footer />

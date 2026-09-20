@@ -19,7 +19,7 @@ export function AppNavbar() {
 
   return (
     <header className="dark:bg-black/30 z-50 shrink-0 border-b px-6 fixed w-full left-0 top-0 backdrop-blur-lg">
-      <div className="container mx-auto flex items-center gap-3 h-16">        
+      <div className="container mx-auto flex items-center gap-3 h-[7vh]">        
         {/* Logo */}
         <Link
           to="/"
@@ -40,6 +40,7 @@ export function AppNavbar() {
               <Button
                 key={item.to}
                 variant={isActive ? "secondary" : "ghost"}
+                className={isActive ? "text-white bg-brand hover:bg-brand-hover" : ""}
                 size="sm"
                 asChild
               >
@@ -56,15 +57,15 @@ export function AppNavbar() {
         {/* Auth button in navbar (visible on desktop, hidden when sidebar footer shows it on mobile) */}
         <div className="hidden md:block">
           {isLoading ? (
-            <Button disabled>
+            <Button disabled className="bg-brand">
               <UserIcon className="animate-pulse" />
-              <span>Loading…</span>
+              <span>Încărcare...</span>
             </Button>
           ) : isAuthenticated && user ? (
             <UserMenu />
           ) : (
             <Button
-              className="cursor-pointer"
+              className="cursor-pointer bg-brand"
               title="Sign in"
               onClick={() => loginWithRedirect()}
             >

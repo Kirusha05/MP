@@ -1,0 +1,52 @@
+from datetime import datetime, timezone
+from fastapi import HTTPException
+from pymongo.asynchronous.database import AsyncDatabase
+from models import Place, CreatePlaceRequest, PlaceFilters, UpdatePlaceRequest, User, UserRole
+from repositories import PlacesRepository
+
+
+class PlacesUseCase:
+    def __init__(self, db: AsyncDatabase):
+        self._places_repository = PlacesRepository(db)
+
+    def _ensure_admin(self, user: User) -> None:
+        if user.role != UserRole.ADMIN:
+            raise HTTPException(status_code=403, detail="Admin access required.")
+
+    async def create_place(self, payload: CreatePlaceRequest, user: User) -> Place:
+        self._ensure_admin(user)
+
+        now = datetime.now(timezone.utc)
+        document = payload.model_dump()
+        document["created_at"] = now
+        document["updated_at"] = now
+        return await self._places_repository.create(document)
+
+    async def list_places(self, filters: PlaceFilters | None = None) -> list[Place]:
+        return await self._places_repository.list(filters or PlaceFilters())
+
+    async def get_place(self, place_id: str) -> Place:
+        place = await self._places_repository.get_by_id(place_id)
+        if place is None:
+            raise HTTPException(status_code=404, detail="Place not found.")
+        return place
+
+    async def update_place(self, place_id: str, updates: UpdatePlaceRequest, user: User) -> Place:
+        self._ensure_admin(user)
+
+        payload = updates.model_dump(exclude_unset=True)
+        if not payload:
+            raise HTTPException(status_code=400, detail="No fields to update.")
+
+        payload["updated_at"] = datetime.now(timezone.utc)
+        place = await self._places_repository.update(place_id, payload)
+        if place is None:
+            raise HTTPException(status_code=404, detail="Place not found.")
+        return place
+
+    async def delete_place(self, place_id: str, user: User) -> None:
+        self._ensure_admin(user)
+
+        deleted = await self._places_repository.delete(place_id)
+        if not deleted:
+            raise HTTPException(status_code=404, detail="Place not found.")

@@ -1,5 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
-import { LogOutIcon, UserIcon } from "lucide-react";
+import { HandCoins, LogOutIcon, UserIcon } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -64,6 +64,21 @@ export function UserMenu() {
 
         <DropdownMenuSeparator />
 
+        {/* My contributions */}
+        <DropdownMenuItem
+          className="cursor-pointer"
+          variant="default"
+          onClick={() =>
+            logout({ logoutParams: { returnTo: window.location.origin } })
+          }
+        >
+          <HandCoins />
+          Contribuțiile mele
+        </DropdownMenuItem>
+
+        <DropdownMenuSeparator />
+        
+        {/* Sign Out */}
         <DropdownMenuItem
           className="cursor-pointer"
           variant="destructive"

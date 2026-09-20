@@ -1,39 +1,50 @@
-import { Ticket } from "lucide-react";
+import { Landmark } from "lucide-react";
+import Logo from "./Logo";
 
 export function Footer() {
   const columns = [
     {
-      title: "Product",
-      links: ["Browse events", "Sell tickets", "Pricing", "Mobile app"],
+      title: "Proiect",
+      links: [
+        "Clădiri incluse",
+        "Cum donezi",
+        "Rapoarte de progres",
+        "Voluntariat",
+      ],
     },
     {
-      title: "Company",
-      links: ["About", "Blog", "Press", "Careers"],
+      title: "Organizație",
+      links: ["Despre noi", "Poveștile clădirilor", "Presă", "Parteneri"],
     },
     {
-      title: "Support",
-      links: ["Help center", "Contact us", "Refund policy", "Status"],
+      title: "Suport",
+      links: [
+        "Întrebări frecvente",
+        "Contact",
+        "Politica de rambursare",
+        "Stadiul lucrărilor",
+      ],
     },
     {
       title: "Legal",
-      links: ["Terms of service", "Privacy policy", "Cookie policy"],
+      links: [
+        "Termeni și condiții",
+        "Politica de confidențialitate",
+        "Politica cookie-urilor",
+      ],
     },
   ];
 
   return (
-    <footer className="border-t text-zinc-400 px-6 mt-12">
+    <footer className="border-t text-zinc-400 px-6">
       <div className="space-y-10 container mx-auto py-12">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
           {/* Brand */}
           <div className="col-span-2">
-            <div className="flex items-center gap-2 text-black dark:text-white">
-              <Ticket className="h-5 w-5 dark:text-white" />
-              <span className="font-bold text-xl">
-                Muralis
-              </span>
-            </div>
+            <Logo horizontal className="h-12" />
             <p className="mt-3 text-sm text-zinc-500 max-w-xs">
-              Find, book, and manage tickets for shows, sports, and events near you.
+              Susținem restaurarea clădirilor istorice din Republica Moldova prin donații
+              transparente și implicarea comunității.
             </p>
           </div>
 
@@ -45,32 +56,33 @@ export function Footer() {
               </h4>
               <ul className="space-y-2">
                 {col.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-sm text-zinc-500 hover:text-zinc-200 transition-colors"
-                    >
-                      {link}
-                    </a>
+                  <li
+                    key={link}
+                    className="text-sm text-zinc-500 hover:text-black transition-colors"
+                  >
+                    {link}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        
+
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600">
-          <p>© {new Date().getFullYear()} Muralis SRL. Toate drepturile rezervate.</p>
+          <p>
+            © {new Date().getFullYear()} Muralis SRL. Toate drepturile
+            rezervate.
+          </p>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-zinc-300 transition-colors">
-              Terms
+              Termeni
             </a>
             <a href="#" className="hover:text-zinc-300 transition-colors">
-              Privacy
+              Confidențialitate
             </a>
             <a href="#" className="hover:text-zinc-300 transition-colors">
-              Cookies
+              Cookie-uri
             </a>
           </div>
         </div>

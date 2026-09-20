@@ -13,6 +13,10 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/", label: "Acasă", icon: CalendarIcon, authRequired: false },
-  { to: "/projects", label: "Proiecte", icon: TicketIcon, authRequired: false },
+  { to: "/explore", label: "Explorează", icon: TicketIcon, authRequired: false },
+  { to: "#", label: "Povești", icon: TicketIcon, authRequired: false },
+  { to: "#", label: "Despre proiect", icon: TicketIcon, authRequired: false },
+  { to: "#", label: "Implică-te", icon: TicketIcon, authRequired: false },
+  { to: "#", label: "Noutăți", icon: TicketIcon, authRequired: false },
   // { to: "/sales", label: "Sales", icon: CircleDollarSignIcon, authRequired: true, adminRequired: true }
 ] as const;
