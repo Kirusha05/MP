@@ -18,7 +18,7 @@ export function AppNavbar() {
   const isMobile = useIsMobile();
 
   return (
-    <header className="dark:bg-black/30 z-50 shrink-0 border-b px-6 fixed w-full left-0 top-0 backdrop-blur-lg">
+    <header className="dark:bg-black/30 z-50 shrink-0 border-b px-6 fixed w-full left-0 top-0 bg-white">
       <div className="container mx-auto flex items-center gap-3 h-[7vh]">        
         {/* Logo */}
         <Link
@@ -40,7 +40,7 @@ export function AppNavbar() {
               <Button
                 key={item.to}
                 variant={isActive ? "secondary" : "ghost"}
-                className={isActive ? "text-white bg-brand hover:bg-brand-hover" : ""}
+                className={`p-4 ${isActive ? "text-white bg-brand hover:bg-brand-hover" : ""}`}
                 size="sm"
                 asChild
               >

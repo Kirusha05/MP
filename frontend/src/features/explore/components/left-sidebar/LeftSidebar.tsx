@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { Layers } from "lucide-react";
 import { useIsAdmin } from "@/features/common/auth/hooks/useIsAdmin";
 import { useGetPlaces } from "../../hooks/useGetPlaces";
+import type { Place } from "../../types";
 import { AddPlaceDialog } from "./AddPlaceDialog";
+import { EditPlaceDialog } from "./EditPlaceDialog";
+import { PlaceListItem } from "./PlaceListItem";
 
 interface IProps {
   selectedPlaceId: string | null;
@@ -11,6 +15,7 @@ interface IProps {
 export const LeftSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) => {
   const isAdmin = useIsAdmin();
   const { data: places, isLoading, isError } = useGetPlaces();
+  const [editingPlace, setEditingPlace] = useState<Place | null>(null);
 
   return (
     <div className="flex h-full w-[400px] shrink-0 flex-col border-r bg-background p-4">
@@ -40,18 +45,31 @@ export const LeftSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) => 
         {places && places.length > 0 && (
           <ul className="space-y-2">
             {places.map((place) => (
-              <li
+              <PlaceListItem
                 key={place.id}
-                onClick={() => setSelectedPlaceId(place.id)}
-                className={`text-brand rounded-lg border ${selectedPlaceId == place.id ? "border-brand" : ""} px-3 py-2 cursor-pointer`}
-              >
-                <p className="font-medium">{place.name}</p>
-                <p className="text-sm text-muted-foreground">{place.address}</p>
-              </li>
+                place={place}
+                isSelected={selectedPlaceId === place.id}
+                onSelect={setSelectedPlaceId}
+                onEdit={setEditingPlace}
+                onDeleted={(deleted) => {
+                  if (deleted.id === selectedPlaceId) setSelectedPlaceId(null);
+                }}
+              />
             ))}
           </ul>
         )}
       </div>
+
+      {isAdmin && editingPlace && (
+        <EditPlaceDialog
+          key={editingPlace.id}
+          place={editingPlace}
+          open
+          onOpenChange={(open) => {
+            if (!open) setEditingPlace(null);
+          }}
+        />
+      )}
     </div>
   );
 };
