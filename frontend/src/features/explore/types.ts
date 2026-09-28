@@ -4,6 +4,8 @@ export enum PlaceStatus {
   PLANNED = "planned",
 }
 
+export type PlaceCategory = "muzeu" | "bank" | "repair" | "school" | "conac";
+
 export interface Place {
   id: string;
   name: string;
@@ -34,6 +36,8 @@ export interface PlaceFilters {
   architecturalStyle?: string;
   status?: string;
   yearBuilt?: number;
+  yearFrom?: number;
+  yearTo?: number;
 }
 
 export interface CreatePlaceRequest {

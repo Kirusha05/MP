@@ -65,7 +65,7 @@ export function AppNavbar() {
             <UserMenu />
           ) : (
             <Button
-              className="cursor-pointer bg-brand"
+              className="cursor-pointer bg-brand p-4"
               title="Sign in"
               onClick={() => loginWithRedirect()}
             >

@@ -51,6 +51,8 @@ class PlaceFilters(BaseModel):
     architecturalStyle: str | None = None
     status: str | None = None
     yearBuilt: int | None = None
+    yearFrom: int | None = None  # inclusive lower bound on yearBuilt
+    yearTo: int | None = None  # inclusive upper bound on yearBuilt
 
 
 class UpdatePlaceRequest(BaseModel):

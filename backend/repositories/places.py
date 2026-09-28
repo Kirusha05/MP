@@ -1,3 +1,4 @@
+import re
 from pymongo.asynchronous.database import AsyncDatabase
 from pymongo import ReturnDocument
 from bson import ObjectId
@@ -36,18 +37,25 @@ class PlacesRepository:
     def _build_query(self, filters: PlaceFilters) -> dict:
         query: dict = {}
 
+        # Escaped so user input is matched as plain text, not as a regex.
         if filters.name:
-            query["name"] = {"$regex": filters.name, "$options": "i"}
+            query["name"] = {"$regex": re.escape(filters.name), "$options": "i"}
         if filters.address:
-            query["address"] = {"$regex": filters.address, "$options": "i"}
+            query["address"] = {"$regex": re.escape(filters.address), "$options": "i"}
         if filters.category:
             query["category"] = filters.category
         if filters.architecturalStyle:
             query["architecturalStyle"] = filters.architecturalStyle
         if filters.status:
             query["status"] = filters.status
-        if filters.yearBuilt is not None:
-            query["yearBuilt"] = filters.yearBuilt
+
+        year_range: dict = {}
+        if filters.yearFrom is not None:
+            year_range["$gte"] = filters.yearFrom
+        if filters.yearTo is not None:
+            year_range["$lte"] = filters.yearTo
+        if year_range:
+            query["yearBuilt"] = year_range
 
         return query
 

@@ -6,6 +6,8 @@ import type { Place } from "../../types";
 import { AddPlaceDialog } from "./AddPlaceDialog";
 import { EditPlaceDialog } from "./EditPlaceDialog";
 import { PlaceListItem } from "./PlaceListItem";
+import { FiltersDialog } from "./FiltersDialog";
+import { usePlaceApiFilters } from "../../stores/usePlaceFiltersStore";
 
 interface IProps {
   selectedPlaceId: string | null;
@@ -14,14 +16,18 @@ interface IProps {
 
 export const LeftSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) => {
   const isAdmin = useIsAdmin();
-  const { data: places, isLoading, isError } = useGetPlaces();
+  const filters = usePlaceApiFilters();
+  const { data: places, isLoading, isError } = useGetPlaces(filters);
   const [editingPlace, setEditingPlace] = useState<Place | null>(null);
 
   return (
     <div className="flex h-full w-[400px] shrink-0 flex-col border-r bg-background p-4">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">Locuri</h2>
-        {isAdmin && <AddPlaceDialog />}
+        <div className="flex items-center gap-2">
+          <FiltersDialog />
+          {isAdmin && <AddPlaceDialog />}
+        </div>
       </div>
 
       <div className="mt-4 min-h-0 flex-1 overflow-y-auto">
@@ -38,7 +44,7 @@ export const LeftSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) => 
             </div>
             <p className="font-medium">Nu există locuri.</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Adaugă un loc pentru a-l vedea pe hartă.
+              Nu am putut găsi locuri relevante.
             </p>
           </div>
         )}

@@ -114,7 +114,7 @@ export function AddPlaceDialog() {
       <DialogTrigger asChild>
         <Button className="bg-brand cursor-pointer hover:bg-brand-hover">
           <Plus className="h-4 w-4" />
-          Adaugă un loc
+          Adaugă
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
