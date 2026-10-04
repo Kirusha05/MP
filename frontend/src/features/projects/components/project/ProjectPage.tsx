@@ -1,177 +1,110 @@
 import { Link } from "@tanstack/react-router";
-import {
-  CalendarDays,
-  MapPin,
-  Ticket,
-  ArrowLeft,
-  AlertCircle,
-} from "lucide-react";
-
-import { Route } from "@/routes/projects_.$projectId";
-import { useGetProject } from "@/features/projects/hooks/useGetProject";
-import {
-  Button,
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Skeleton,
-  Separator,
-} from "@/components/ui";
-import { EventType, type Event } from "@/features/projects/types";
-import { useAuth0 } from "@auth0/auth0-react";
-
-function getLowestPrice(event: Event): number | null {
-  if (event.event_type === EventType.SEATED && event.seats.length > 0) {
-    return Math.min(...event.seats.map((s) => s.price));
-  }
-  if (event.event_type === EventType.TIERED && event.tiers.length > 0) {
-    return Math.min(...event.tiers.map((t) => t.price));
-  }
-  return null;
-}
-
-function formatDateTime(dateStr: string): string {
-  const date = new Date(dateStr);
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(date);
-}
+import { AlertCircle, ArrowLeft } from "lucide-react";
+import { Route } from "@/routes/project.$projectId";
+import { Skeleton } from "@/components/ui";
+import { useState } from "react";
+import { Pencil } from "lucide-react";
+import { useIsAdmin } from "@/features/common/auth/hooks/useIsAdmin";
+import { Button } from "@/components/ui";
+import { ProjectFormDialog } from "../ProjectFormDialog";
+import { useGetProject } from "../../hooks/useGetProject";
+import { AboutSection } from "./AboutSection";
+import { BudgetSection } from "./BudgetSection";
+import { DonorsSection } from "./DonorsSection";
+import { FundingStructureSection } from "./FundingStructureSection";
+import { ProjectFundingCard } from "./ProjectFundingCard";
+import { ProjectPlaceHeader } from "./ProjectPlaceHeader";
+import { RisksSection } from "./RisksSection";
+import { SourcesSection } from "./SourcesSection";
+import { TimelineSection } from "./TimelineSection";
+import { TransparencySection } from "./TransparencySection";
 
 export function ProjectPage() {
   const { projectId } = Route.useParams();
-  const {
-    data: event,
-    isPending,
-    isFetching,
-    isError,
-    error,
-  } = useGetProject(projectId);
-  const { isAuthenticated, loginWithRedirect } = useAuth0();
+  const { data: project, isPending, isError, error } = useGetProject(projectId);
+  const isAdmin = useIsAdmin();
+  const [isEditing, setIsEditing] = useState(false);
 
   if (isPending) {
     return (
-      <div className="space-y-10 container mx-auto">
-        {/* Banner skeleton */}
-        <Skeleton className="aspect-[16/9] max-w-4xl rounded-xl mx-auto" />
-
-        {/* Two-column skeleton grid */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-8">
-          <div className="space-y-4 lg:col-span-6">
-            {/* Title skeleton */}
-            <Skeleton className="h-9 w-2/3" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-4 w-1/2" />
-          </div>
-          <div className="lg:col-span-2">
-            <div className="overflow-hidden rounded-xl ring-1 ring-foreground/10">
-              <div className="space-y-3 p-4">
-                <Skeleton className="h-6 w-1/2" />
-                <Skeleton className="h-4 w-3/4" />
-                <Skeleton className="h-4 w-1/3" />
-                <Skeleton className="h-10 w-full" />
-              </div>
-            </div>
-          </div>
+      <div className="container mx-auto grid gap-8 px-4 py-8 lg:grid-cols-[1fr_340px]">
+        <div className="space-y-4">
+          <Skeleton className="h-10 w-2/3" />
+          <Skeleton className="aspect-video w-full" />
+          <Skeleton className="h-24 w-full" />
         </div>
+        <Skeleton className="h-80 w-full" />
       </div>
     );
   }
 
   if (isError) {
     return (
-      <div className="flex flex-col items-center justify-center">
-        <Card className="w-full max-w-md">
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <AlertCircle className="h-5 w-5 text-destructive" />
-              <CardTitle>Failed to load event</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              {error?.message ?? "An unexpected error occurred."}
-            </p>
-          </CardContent>
-          <CardFooter>
-            <Button variant="outline" asChild>
-              <Link to="/projects">
-                <ArrowLeft className="mr-1 h-4 w-4" />
-                Back to events
-              </Link>
-            </Button>
-          </CardFooter>
-        </Card>
+      <div className="container mx-auto flex flex-col items-center gap-3 px-4 py-20 text-center">
+        <AlertCircle className="h-8 w-8 text-destructive" />
+        <p className="font-semibold">Nu am putut încărca proiectul.</p>
+        <p className="text-sm text-muted-foreground">{error.message}</p>
+        <Link to="/explore" className="text-sm font-semibold text-brand hover:underline">
+          Înapoi la hartă
+        </Link>
       </div>
     );
   }
 
-  const lowestPrice = getLowestPrice(event);
-  const formattedDate = formatDateTime(event.event_date);
-  const ticketNoun =
-    event.event_type === EventType.SEATED ? "seats" : "tickets";
-
-  const eventAlreadyStarted = new Date() > new Date(event.event_date);
-
   return (
-    <div className="space-y-10 container mx-auto">
-      {/* Banner image */}
-      {event.banner_url && (
-        <div className="max-w-4xl mx-auto">
-          <img
-            src={event.banner_url}
-            alt={event.name}
-            className="aspect-[16/9] w-full rounded-xl object-cover"
-          />
-        </div>
-      )}
-        
-      <div className="space-y-4">
-        {/* Event name */}
-        <h1 className="text-3xl font-bold tracking-tight">{event.name}</h1>
-        {/* Description */}
-        <p className="text-base leading-relaxed text-muted-foreground">
-          {event.description}
-        </p>
+    <div className="container mx-auto px-4 py-8">
+      <Link
+        to="/explore"
+        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-brand"
+      >
+        <ArrowLeft size={16} />
+        Înapoi la hartă
+      </Link>
 
-        <Separator />
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-8">
+          <ProjectPlaceHeader place={project.place} />
 
-        {/* Venue */}
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
-            <MapPin className="h-5 w-5 text-muted-foreground" />
-          </div>
-          <div>
-            <p className="text-sm font-medium">Where?</p>
-            <p className="text-sm text-muted-foreground">{event.venue}</p>
-          </div>
+          <section className="border-t pt-8">
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand">
+              Proiect de restaurare
+            </p>
+            <h2 className="mt-1 text-2xl font-bold">{project.title}</h2>
+            <p className="mt-2 text-muted-foreground">
+              {project.short_description}
+            </p>
+          </section>
+
+          <AboutSection project={project} />
+          <BudgetSection project={project} />
+          <FundingStructureSection project={project} />
+          <TransparencySection project={project} />
+          <TimelineSection project={project} />
+          <RisksSection project={project} />
+          <DonorsSection project={project} />
+          <SourcesSection project={project} />
         </div>
 
-        {/* Date & time */}
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
-            <CalendarDays className="h-5 w-5 text-muted-foreground" />
-          </div>
-          <div>
-            <p className="text-sm font-medium">When?</p>
-            <p className="text-sm text-muted-foreground">{formattedDate}</p>
-          </div>
-        </div>
+        {/* Floating card: sticky beside the content on desktop, first on mobile */}
+        <aside className="order-first space-y-3 lg:order-last lg:sticky lg:top-[calc(7vh+1.5rem)]">
+          <ProjectFundingCard project={project} />
+          {isAdmin && (
+            <Button variant="outline" className="w-full" onClick={() => setIsEditing(true)}>
+              <Pencil />
+              Editează proiectul
+            </Button>
+          )}
+        </aside>
       </div>
 
-      {/* Background fetching indicator */}
-      {isFetching && (
-        <div className="fixed bottom-4 right-4 z-50">
-          <Skeleton className="h-5 w-5 rounded-full" />
-        </div>
+      {isAdmin && isEditing && (
+        <ProjectFormDialog
+          project={project}
+          open
+          onOpenChange={(open) => {
+            if (!open) setIsEditing(false);
+          }}
+        />
       )}
     </div>
   );

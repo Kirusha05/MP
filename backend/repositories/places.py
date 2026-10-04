@@ -1,9 +1,8 @@
 import re
 from pymongo.asynchronous.database import AsyncDatabase
-from pymongo import ReturnDocument
 from bson import ObjectId
 from bson.errors import InvalidId
-from models import Place, PlaceFilters
+from models import Place, PlaceFilters, ProjectSummary
 
 
 class PlacesRepository:
@@ -24,9 +23,54 @@ class PlacesRepository:
             shortDescription=doc["shortDescription"],
             fullHistory=doc["fullHistory"],
             photo_urls=doc.get("photo_urls", []),
+            project=self._map_project_summary(doc.get("project")),
             created_at=doc.get("created_at"),
             updated_at=doc.get("updated_at"),
         )
+
+    def _map_project_summary(self, doc: dict | None) -> ProjectSummary | None:
+        if not doc:
+            return None
+        return ProjectSummary(
+            id=str(doc["_id"]),
+            status=doc["status"],
+            currency=doc.get("currency", "MDL"),
+            target_amount=doc["target_amount"],
+            collected_amount=doc.get("collected_amount", 0),
+            donors_count=doc.get("donors_count", 0),
+            fundraising_deadline=doc["fundraising_deadline"],
+            eur_rate=doc["eur_rate"],
+            rate_date=doc["rate_date"],
+        )
+
+    def _with_project(self, match: dict) -> list[dict]:
+        """Aggregation pipeline that attaches the place's project summary as `project`."""
+        return [
+            {"$match": match},
+            {
+                "$lookup": {
+                    "from": "projects",
+                    "localField": "_id",
+                    "foreignField": "place_id",  # both ObjectId
+                    "pipeline": [
+                        {
+                            "$project": {
+                                "status": 1,
+                                "currency": 1,
+                                "target_amount": 1,
+                                "collected_amount": 1,
+                                "donors_count": 1,
+                                "fundraising_deadline": 1,
+                                "eur_rate": 1,
+                                "rate_date": 1,
+                            }
+                        }
+                    ],
+                    "as": "project",
+                }
+            },
+            {"$set": {"project": {"$first": "$project"}}},  # array -> object | null
+        ]
 
     def _object_id(self, id: str) -> ObjectId | None:
         try:
@@ -59,16 +103,23 @@ class PlacesRepository:
 
         return query
 
+    async def get_names(self, object_ids: list[ObjectId]) -> dict[str, str]:
+        documents = await self.collection.find(
+            {"_id": {"$in": object_ids}}, {"name": 1}
+        ).to_list(length=None)
+        return {str(doc["_id"]): doc["name"] for doc in documents}
+
     async def create(self, doc: dict) -> Place:
         insert_result = await self.collection.insert_one(doc)
-        document = await self.collection.find_one({"_id": insert_result.inserted_id})
-        if document is None:
+        place = await self.get_by_id(str(insert_result.inserted_id))
+        if place is None:
             raise RuntimeError("Failed to load created place.")
-        return self._map_db_model_to_entity(document)
+        return place
 
     async def list(self, filters: PlaceFilters) -> list[Place]:
         query = self._build_query(filters)
-        documents = await self.collection.find(query).to_list(length=None)
+        cursor = await self.collection.aggregate(self._with_project(query))
+        documents = await cursor.to_list(length=None)
         return [self._map_db_model_to_entity(document) for document in documents]
 
     async def get_by_id(self, id: str) -> Place | None:
@@ -76,26 +127,23 @@ class PlacesRepository:
         if object_id is None:
             return None
 
-        document = await self.collection.find_one({"_id": object_id})
-        if document is None:
+        cursor = await self.collection.aggregate(self._with_project({"_id": object_id}))
+        documents = await cursor.to_list(length=1)
+        if not documents:
             return None
 
-        return self._map_db_model_to_entity(document)
+        return self._map_db_model_to_entity(documents[0])
 
     async def update(self, id: str, updates: dict) -> Place | None:
         object_id = self._object_id(id)
         if object_id is None:
             return None
 
-        document = await self.collection.find_one_and_update(
-            {"_id": object_id},
-            {"$set": updates},
-            return_document=ReturnDocument.AFTER,
-        )
-        if document is None:
+        result = await self.collection.update_one({"_id": object_id}, {"$set": updates})
+        if result.matched_count == 0:
             return None
 
-        return self._map_db_model_to_entity(document)
+        return await self.get_by_id(id)
 
     async def delete(self, id: str) -> bool:
         object_id = self._object_id(id)

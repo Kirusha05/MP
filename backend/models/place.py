@@ -1,5 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
+from models.project import ProjectSummary
 
 
 class Place(BaseModel):
@@ -25,6 +26,9 @@ class Place(BaseModel):
 
     # media
     photo_urls: list[str]
+
+    # joined from the projects collection (read-only)
+    project: ProjectSummary | None = None
 
     created_at: datetime | None = None
     updated_at: datetime | None = None

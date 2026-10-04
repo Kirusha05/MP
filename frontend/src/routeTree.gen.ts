@@ -11,9 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExploreRouteImport } from './routes/explore'
-import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as ProjectsProjectIdRouteImport } from './routes/projects_.$projectId'
-import { Route as ProjectsCreateRouteImport } from './routes/projects_.create'
+import { Route as MyContributionsRouteImport } from './routes/my-contributions'
+import { Route as ProjectProjectIdRouteImport } from './routes/project.$projectId'
+import { Route as ProjectProjectIdDonateRouteImport } from './routes/project_.$projectId.donate'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,66 +25,74 @@ const ExploreRoute = ExploreRouteImport.update({
   path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
+const MyContributionsRoute = MyContributionsRouteImport.update({
+  id: '/my-contributions',
+  path: '/my-contributions',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
-  id: '/projects_/$projectId',
-  path: '/projects/$projectId',
+const ProjectProjectIdRoute = ProjectProjectIdRouteImport.update({
+  id: '/project/$projectId',
+  path: '/project/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsCreateRoute = ProjectsCreateRouteImport.update({
-  id: '/projects_/create',
-  path: '/projects/create',
+const ProjectProjectIdDonateRoute = ProjectProjectIdDonateRouteImport.update({
+  id: '/project_/$projectId/donate',
+  path: '/project/$projectId/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
-  '/projects': typeof ProjectsRoute
-  '/projects/$projectId': typeof ProjectsProjectIdRoute
-  '/projects/create': typeof ProjectsCreateRoute
+  '/my-contributions': typeof MyContributionsRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
+  '/project/$projectId/donate': typeof ProjectProjectIdDonateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
-  '/projects': typeof ProjectsRoute
-  '/projects/$projectId': typeof ProjectsProjectIdRoute
-  '/projects/create': typeof ProjectsCreateRoute
+  '/my-contributions': typeof MyContributionsRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
+  '/project/$projectId/donate': typeof ProjectProjectIdDonateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
-  '/projects': typeof ProjectsRoute
-  '/projects_/$projectId': typeof ProjectsProjectIdRoute
-  '/projects_/create': typeof ProjectsCreateRoute
+  '/my-contributions': typeof MyContributionsRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
+  '/project_/$projectId/donate': typeof ProjectProjectIdDonateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/explore' | '/projects' | '/projects/$projectId' | '/projects/create'
+    | '/'
+    | '/explore'
+    | '/my-contributions'
+    | '/project/$projectId'
+    | '/project/$projectId/donate'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/explore' | '/projects' | '/projects/$projectId' | '/projects/create'
+    | '/'
+    | '/explore'
+    | '/my-contributions'
+    | '/project/$projectId'
+    | '/project/$projectId/donate'
   id:
     | '__root__'
     | '/'
     | '/explore'
-    | '/projects'
-    | '/projects_/$projectId'
-    | '/projects_/create'
+    | '/my-contributions'
+    | '/project/$projectId'
+    | '/project_/$projectId/donate'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExploreRoute: typeof ExploreRoute
-  ProjectsRoute: typeof ProjectsRoute
-  ProjectsProjectIdRoute: typeof ProjectsProjectIdRoute
-  ProjectsCreateRoute: typeof ProjectsCreateRoute
+  MyContributionsRoute: typeof MyContributionsRoute
+  ProjectProjectIdRoute: typeof ProjectProjectIdRoute
+  ProjectProjectIdDonateRoute: typeof ProjectProjectIdDonateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -103,25 +111,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
+    '/my-contributions': {
+      id: '/my-contributions'
+      path: '/my-contributions'
+      fullPath: '/my-contributions'
+      preLoaderRoute: typeof MyContributionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects_/$projectId': {
-      id: '/projects_/$projectId'
-      path: '/projects/$projectId'
-      fullPath: '/projects/$projectId'
-      preLoaderRoute: typeof ProjectsProjectIdRouteImport
+    '/project/$projectId': {
+      id: '/project/$projectId'
+      path: '/project/$projectId'
+      fullPath: '/project/$projectId'
+      preLoaderRoute: typeof ProjectProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects_/create': {
-      id: '/projects_/create'
-      path: '/projects/create'
-      fullPath: '/projects/create'
-      preLoaderRoute: typeof ProjectsCreateRouteImport
+    '/project_/$projectId/donate': {
+      id: '/project_/$projectId/donate'
+      path: '/project/$projectId/donate'
+      fullPath: '/project/$projectId/donate'
+      preLoaderRoute: typeof ProjectProjectIdDonateRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -130,9 +138,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExploreRoute: ExploreRoute,
-  ProjectsRoute: ProjectsRoute,
-  ProjectsProjectIdRoute: ProjectsProjectIdRoute,
-  ProjectsCreateRoute: ProjectsCreateRoute,
+  MyContributionsRoute: MyContributionsRoute,
+  ProjectProjectIdRoute: ProjectProjectIdRoute,
+  ProjectProjectIdDonateRoute: ProjectProjectIdDonateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

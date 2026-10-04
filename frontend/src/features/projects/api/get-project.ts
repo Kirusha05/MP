@@ -1,6 +1,6 @@
 import { apiFetch } from "@/lib/utils";
-import type { Event } from "../types";
+import type { ProjectDetail } from "../types";
 
 export const getProject = (projectId: string) => {
-  return apiFetch<Event>(`/projects/${projectId}`);
+  return apiFetch<ProjectDetail>(`/projects/${projectId}`);
 };

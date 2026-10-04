@@ -3,6 +3,7 @@ import { Building2, Calendar, MapPin } from "lucide-react";
 import type { Place } from "../../types";
 import { PlaceStatus } from "../../types";
 import ImageCarousel from "./ImageCarousel";
+import { ProjectFundingSummary } from "@/features/projects/components/ProjectFundingSummary";
 
 interface IProps {
   place: Place;
@@ -74,6 +75,8 @@ const PlaceDetails = ({ place }: IProps) => {
         photoUrls={place.photo_urls}
         alt={`${place.name}, ${place.architecturalStyle} building`}
       />
+
+      {place.project && <ProjectFundingSummary project={place.project} />}
 
       <p className="mt-6 text-base leading-relaxed text-muted-foreground">
         {place.shortDescription}

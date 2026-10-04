@@ -1,3 +1,5 @@
+import type { ProjectSummary } from "../projects/types";
+
 export enum PlaceStatus {
   AT_RISK = "at risk",
   RESTORED = "restored",
@@ -24,6 +26,8 @@ export interface Place {
   fullHistory: string;
 
   photo_urls: string[];
+
+  project: ProjectSummary | null;
 
   created_at: string | null;
   updated_at: string | null;

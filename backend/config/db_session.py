@@ -29,6 +29,10 @@ async def init_db():
         await mongo_client.admin.command("ping")
         print("MongoDB connection established")
 
+        db = mongo_client[config.MONGO.DATABASE]
+        await db["projects"].create_index("place_id", unique=True)  # one project per place
+        await db["donations"].create_index([("project_id", 1), ("status", 1), ("paid_at", -1)])
+
 
 async def close_db():
     global mongo_client
