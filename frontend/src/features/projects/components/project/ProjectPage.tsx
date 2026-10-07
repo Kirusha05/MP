@@ -86,7 +86,7 @@ export function ProjectPage() {
         </div>
 
         {/* Floating card: sticky beside the content on desktop, first on mobile */}
-        <aside className="order-first space-y-3 lg:order-last lg:sticky lg:top-[calc(7vh+1.5rem)]">
+        <aside className="order-first space-y-3 lg:order-last lg:sticky lg:top-[5.5rem]">
           <ProjectFundingCard project={project} />
           {isAdmin && (
             <Button variant="outline" className="w-full" onClick={() => setIsEditing(true)}>

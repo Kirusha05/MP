@@ -18,8 +18,8 @@ export function AppNavbar() {
   const isMobile = useIsMobile();
 
   return (
-    <header className="dark:bg-black/30 z-50 shrink-0 border-b px-6 fixed w-full left-0 top-0 bg-white">
-      <div className="container mx-auto flex items-center gap-3 h-[7vh]">        
+    <header className="app-navbar dark:bg-black/30 z-50 shrink-0 border-b px-6 fixed w-full left-0 top-0 bg-white">
+      <div className="container mx-auto flex items-center gap-3 h-16">        
         {/* Logo */}
         <Link
           to="/"
