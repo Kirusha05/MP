@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { MoreVertical, Pencil, Trash2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { FilePlus2, HandCoins, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import {
   Badge,
   Button,
@@ -18,6 +19,7 @@ interface IProps {
   isSelected: boolean;
   onSelect(id: string): void;
   onEdit(place: Place): void;
+  onCreateProject(place: Place): void;
   onDeleted(place: Place): void;
 }
 
@@ -26,6 +28,7 @@ export const PlaceListItem = ({
   isSelected,
   onSelect,
   onEdit,
+  onCreateProject,
   onDeleted,
 }: IProps) => {
   const isAdmin = useIsAdmin();
@@ -69,12 +72,29 @@ export const PlaceListItem = ({
               {/* Portalled content still bubbles React events to the <li>, so stop them here */}
               <DropdownMenuContent
                 align="end"
+                className="w-auto min-w-48 text-foreground/70"
                 onClick={(e) => e.stopPropagation()}
               >
                 <DropdownMenuItem onSelect={() => onEdit(place)}>
                   <Pencil />
                   Editează
                 </DropdownMenuItem>
+                {place.project ? (
+                  <DropdownMenuItem asChild>
+                    <Link
+                      to="/project/$projectId"
+                      params={{ projectId: place.project.id }}
+                    >
+                      <HandCoins />
+                      Vezi proiectul
+                    </Link>
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem onSelect={() => onCreateProject(place)}>
+                    <FilePlus2 />
+                    Creează proiect
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem
                   variant="destructive"
                   onSelect={() => setIsDeleteOpen(true)}

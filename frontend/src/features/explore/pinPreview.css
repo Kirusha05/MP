@@ -1,0 +1,194 @@
+/* Map pin previews for buildings with an illustration (see pinImages.ts). */
+
+.pin-preview-host:hover {
+  z-index: 10;
+}
+
+/* Zoomed in: the pin itself disappears, the illustration takes its place. */
+.pin-preview-host--zoomed {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.pin-preview-host--zoomed > svg {
+  visibility: hidden;
+}
+
+/* ---------- Hover card (zoomed out) ---------- */
+
+.pin-card {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  width: 220px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow:
+    0 14px 34px rgb(0 0 0 / 0.18),
+    0 2px 6px rgb(0 0 0 / 0.08);
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.96);
+  transform-origin: bottom center;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+  pointer-events: none;
+  text-align: left;
+  cursor: default;
+}
+
+.pin-card.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Arrow pointing at the pin */
+.pin-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px;
+}
+
+.pin-card--below {
+  bottom: auto;
+  top: calc(100% + 14px);
+  transform: translate(-50%, -8px) scale(0.96);
+  transform-origin: top center;
+}
+
+.pin-card--below.is-visible {
+  transform: translate(-50%, 0) scale(1);
+}
+
+.pin-card--below::after {
+  bottom: auto;
+  top: -6px;
+}
+
+.pin-card__media {
+  height: 140px;
+  padding: 14px 14px 6px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(180deg, #f6f1e7 0%, #ece4d4 100%);
+}
+
+.pin-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.18));
+}
+
+.pin-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px 12px;
+}
+
+.pin-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-brand, #2a4239);
+}
+
+.pin-card__meta {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ---------- Illustration on the footprint (zoomed in) ---------- */
+
+.pin-scene {
+  --pin-scene-width: 120px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.pin-scene.is-visible {
+  opacity: 1;
+}
+
+/* The illustration's base sits slightly below the footprint centre. */
+.pin-scene__img {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--pin-scene-width) * -0.12);
+  width: var(--pin-scene-width);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  transition:
+    transform 200ms ease,
+    filter 200ms ease;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.22));
+  cursor: pointer;
+  user-select: none;
+}
+
+.pin-scene.is-visible .pin-scene__img {
+  pointer-events: auto;
+}
+
+.pin-scene.is-active .pin-scene__img {
+  transform: translateX(-50%) translateY(-4px) scale(1.05);
+  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.3));
+}
+
+.pin-scene__shadow {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--pin-scene-width) * -0.12);
+  width: calc(var(--pin-scene-width) * 0.9);
+  height: calc(var(--pin-scene-width) * 0.16);
+  transform: translate(-50%, 45%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.28), transparent 70%);
+  transition: opacity 200ms ease;
+}
+
+.pin-scene.is-active .pin-scene__shadow {
+  opacity: 0.7;
+}
+
+.pin-scene__label {
+  position: absolute;
+  left: 0;
+  top: calc(var(--pin-scene-width) * 0.12 + 10px);
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--color-brand, #2a4239);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.pin-scene.is-active .pin-scene__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

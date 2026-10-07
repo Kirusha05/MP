@@ -5,6 +5,9 @@ export const useGetProject = (projectId: string) => {
   return useQuery({
     queryKey: ["projects", projectId],
     queryFn: () => getProject(projectId),
-    staleTime: 0
+    staleTime: 0,
+    meta: {
+      errorMessage: "Failed to load project",
+    },
   });
 };

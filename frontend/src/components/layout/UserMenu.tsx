@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useAuth0 } from "@auth0/auth0-react";
 import { HandCoins, LogOutIcon, UserIcon } from "lucide-react";
 
@@ -65,15 +66,11 @@ export function UserMenu() {
         <DropdownMenuSeparator />
 
         {/* My contributions */}
-        <DropdownMenuItem
-          className="cursor-pointer"
-          variant="default"
-          onClick={() =>
-            logout({ logoutParams: { returnTo: window.location.origin } })
-          }
-        >
-          <HandCoins />
-          Contribuțiile mele
+        <DropdownMenuItem asChild className="cursor-pointer" variant="default">
+          <Link to="/my-contributions">
+            <HandCoins />
+            Contribuțiile mele
+          </Link>
         </DropdownMenuItem>
 
         <DropdownMenuSeparator />

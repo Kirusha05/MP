@@ -7,7 +7,7 @@ export function ExplorePage() {
   const [selectedPlaceId, setSelectedPlaceId] = useState<null | string>(null);
 
   return (
-    <div className="h-[93vh] w-full overflow-hidden relative flex">
+    <div className="h-[calc(100vh-4rem)] w-full overflow-hidden relative flex">
       <LeftSidebar
         selectedPlaceId={selectedPlaceId}
         setSelectedPlaceId={setSelectedPlaceId}

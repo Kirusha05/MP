@@ -8,6 +8,7 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { getCategoryIcon } from "../../utils";
+import { attachPinPreview, getPinPreview, setPinPreviewSelected } from "../../pinImages";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -21,6 +22,7 @@ function setMarkerSelected(element: HTMLElement, selected: boolean) {
   element.classList.toggle("text-white", selected);
   element.classList.toggle("z-1", selected);
   element.classList.toggle("shadow-md", selected);
+  setPinPreviewSelected(element, selected);
 }
 
 // Build each marker's inner HTML once, statically — no createRoot needed.
@@ -125,6 +127,21 @@ export function PlacesMap({ selectedPlaceId, setSelectedPlaceId }: IProps) {
         maxWidth: "none",
         className: "place-popup",
       }).setHTML(`<span class="place-popup__label">${place.name}</span>`);
+
+      const preview = getPinPreview(place);
+      if (preview) {
+        // Hide the name popup while the card / illustration already shows the name
+        let popupHidden = false;
+        const applyPopupVisibility = () =>
+          popup.getElement()?.style.setProperty("visibility", popupHidden ? "hidden" : "");
+        popup.on("open", applyPopupVisibility);
+        attachPinPreview(map, element, place, preview, {
+          onOverlayChange(covering) {
+            popupHidden = covering;
+            applyPopupVisibility();
+          },
+        });
+      }
 
       const marker = new maplibregl.Marker({ element })
         .setLngLat([place.longitude, place.latitude])

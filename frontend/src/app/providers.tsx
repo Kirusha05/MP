@@ -18,6 +18,10 @@ export function Providers() {
         audience: import.meta.env.VITE_AUTH0_AUDIENCE,
       }}
       cacheLocation="localstorage"
+      // After login, go back to the page the user came from (e.g. the donate page)
+      onRedirectCallback={(appState) => {
+        router.navigate({ to: appState?.returnTo ?? "/", replace: true });
+      }}
     >
       <QueryClientProvider client={queryClient}>
         <RouterProviderWithContext />

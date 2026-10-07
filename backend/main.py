@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from config import init_db, close_db, config
 
-from routes import users_router, places_router
+from routes import users_router, places_router, projects_router
 
 
 @asynccontextmanager
@@ -41,6 +41,7 @@ async def health():
 
 app.include_router(users_router, prefix="/users")
 app.include_router(places_router, prefix="/places")
+app.include_router(projects_router, prefix="/projects")
 
 # Start with
 # uv run uvicorn main:app --host 0.0.0.0 --port 8000

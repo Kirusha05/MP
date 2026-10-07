@@ -3,6 +3,7 @@ import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useGetPlaces } from '@/features/explore/hooks/useGetPlaces';
+import { attachPinPreview, getPinPreview } from '@/features/explore/pinImages';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -27,6 +28,8 @@ export default function HomeMap() {
     const markers = (places ?? []).filter(p => Number.isFinite(p.latitude) && Number.isFinite(p.longitude)).map(place => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'home-map-pin'; button.textContent = '●'; button.setAttribute('aria-label', `Selectează ${place.name}`);
+      const preview = getPinPreview(place);
+      if (preview) attachPinPreview(map, button, place, preview);
       button.addEventListener('click', () => setSelected(place.id));
       return new maplibregl.Marker({ element: button }).setLngLat([place.longitude, place.latitude]).addTo(map);
     });

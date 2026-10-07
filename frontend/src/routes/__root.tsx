@@ -30,7 +30,8 @@ function RootLayout() {
         <SidebarInset>
           <AppNavbar />
 
-          <main className="mt-[7vh] flex-1">
+          {/* The page zoom (home page) is divided out so the gap always matches the 64px header */}
+          <main className="mt-[calc(4rem/var(--page-zoom,1))] flex-1">
             <Outlet />
           </main>
           <Footer />

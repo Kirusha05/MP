@@ -6,6 +6,7 @@ import type { Place } from "../../types";
 import { AddPlaceDialog } from "./AddPlaceDialog";
 import { EditPlaceDialog } from "./EditPlaceDialog";
 import { PlaceListItem } from "./PlaceListItem";
+import { ProjectFormDialog } from "@/features/projects/components/ProjectFormDialog";
 import { FiltersDialog } from "./FiltersDialog";
 import { usePlaceApiFilters } from "../../stores/usePlaceFiltersStore";
 
@@ -19,6 +20,7 @@ export const LeftSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) => 
   const filters = usePlaceApiFilters();
   const { data: places, isLoading, isError } = useGetPlaces(filters);
   const [editingPlace, setEditingPlace] = useState<Place | null>(null);
+  const [projectPlace, setProjectPlace] = useState<Place | null>(null);
 
   return (
     <div className="flex h-full w-[400px] shrink-0 flex-col border-r bg-background p-4">
@@ -57,6 +59,7 @@ export const LeftSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) => 
                 isSelected={selectedPlaceId === place.id}
                 onSelect={setSelectedPlaceId}
                 onEdit={setEditingPlace}
+                onCreateProject={setProjectPlace}
                 onDeleted={(deleted) => {
                   if (deleted.id === selectedPlaceId) setSelectedPlaceId(null);
                 }}
@@ -65,6 +68,17 @@ export const LeftSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) => 
           </ul>
         )}
       </div>
+
+      {isAdmin && projectPlace && (
+        <ProjectFormDialog
+          key={projectPlace.id}
+          placeId={projectPlace.id}
+          open
+          onOpenChange={(open) => {
+            if (!open) setProjectPlace(null);
+          }}
+        />
+      )}
 
       {isAdmin && editingPlace && (
         <EditPlaceDialog

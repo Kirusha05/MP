@@ -1,3 +1,3 @@
-export { ProjectsPage, eventsSearchSchema } from "./projects/ProjectsPage";
-export { CreateProject } from "./create-project/CreateProject";
 export { ProjectPage } from "./project/ProjectPage";
+export { DonatePage } from "./donate/DonatePage";
+export { MyContributionsPage } from "./my-contributions/MyContributionsPage";
