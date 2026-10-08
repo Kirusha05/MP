@@ -1,10 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
-import { buildings, pillars } from './content';
+import { pillars } from './content';
 import { AboutSection } from './AboutSection';
 import { MissionSection } from './MissionSection';
-import { ExploreLink, HeroPhoto, SectionDivider } from './Editorial';
-import { ExploreCity, Opportunities, PastPresentFuture } from './InteractiveSections';
+import { ProjectSection } from './ProjectSection';
+import { HeroPhoto, SectionDivider } from './Editorial';
+import { MapSection } from './MapSection';
+import { InvolveSection } from './InvolveSection';
+import { FinalSection } from './FinalSection';
 import { useRef } from 'react';
 import { usePageScale } from './usePageScale';
 import { useScrollReveal } from './useScrollReveal';
@@ -16,7 +19,7 @@ export function HomePage() {
   usePageScale();
   return <div className="muralis-home" ref={root}>
     <section className="home-hero" aria-labelledby="home-title">
-      <HeroPhoto building={buildings[0]} />
+      <HeroPhoto />
       <div className="home-section home-hero-inner">
         <div className="home-hero-copy">
           <p className="home-kicker">Chișinăul redescoperit</p>
@@ -41,9 +44,11 @@ export function HomePage() {
     <AboutSection />
     <SectionDivider />
     <MissionSection />
-    <ExploreCity />
-    <PastPresentFuture />
-    <Opportunities />
-    <section className="home-final"><div className="home-section"><div><p className="home-kicker">MURALIS / Descoperă. Înțelege. Participă.</p><h2>Începe cu orașul.<br /><em>Continuă cu o idee.</em></h2><p>Explorează clădirile sau descoperă unde experiența ta ar putea contribui la dezvoltarea proiectului.</p></div><div className="home-actions"><ExploreLink /><a href="#oportunitati" className="home-text-button">Vezi oportunitățile <ArrowRight size={18} aria-hidden="true" /></a></div></div><p className="home-scope">MURALIS este în dezvoltare. Nu colectăm donații prin această pagină și nu anunțăm lucrări de restaurare sau stagii active.</p></section>
+    <SectionDivider />
+    <ProjectSection />
+    <MapSection />
+    <SectionDivider />
+    <InvolveSection />
+    <FinalSection />
   </div>;
 }
