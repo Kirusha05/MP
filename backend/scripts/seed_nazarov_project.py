@@ -6,16 +6,11 @@ Run from the backend folder:
 The place must already exist (create it in the app first). Refuses to touch a place that
 already has a project unless --replace is given (which also resets collected amounts).
 """
-import argparse
-import asyncio
-import re
 from datetime import datetime, timezone
 
-from bson import ObjectId
-from config import close_db, get_db
 from models import CreateProjectRequest
-from repositories import ProjectsRepository
 from scripts import nazarov_data as d
+from scripts.seeding import run
 
 
 def build_request(place_id: str) -> CreateProjectRequest:
@@ -76,39 +71,5 @@ def build_request(place_id: str) -> CreateProjectRequest:
     )
 
 
-async def main(place_name: str, place_id: str | None, replace: bool) -> None:
-    db = await get_db()
-    projects = ProjectsRepository(db)
-
-    if place_id:
-        doc = await db["places"].find_one({"_id": ObjectId(place_id)})
-    else:
-        doc = await db["places"].find_one(
-            {"name": {"$regex": re.escape(place_name), "$options": "i"}}
-        )
-    if doc is None:
-        raise SystemExit("Place not found. Create the place in the app first.")
-    place_id = str(doc["_id"])
-
-    existing = await projects.get_by_place_id(place_id)
-    if existing and not replace:
-        raise SystemExit(f'"{doc["name"]}" already has a project ({existing.id}). Use --replace.')
-    if existing:
-        await projects.delete(existing.id)
-
-    request = build_request(place_id)
-    now = datetime.now(timezone.utc)
-    document = request.model_dump(mode="python")
-    document.update(collected_amount=0, donors_count=0, created_at=now, updated_at=now)
-    project = await projects.create(document)
-    print(f'Created project {project.id} for place "{doc["name"]}" ({place_id}).')
-    await close_db()
-
-
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--place-name", default="Nazarov")
-    parser.add_argument("--place-id")
-    parser.add_argument("--replace", action="store_true")
-    args = parser.parse_args()
-    asyncio.run(main(args.place_name, args.place_id, args.replace))
+    run(build_request, "Nazarov")
