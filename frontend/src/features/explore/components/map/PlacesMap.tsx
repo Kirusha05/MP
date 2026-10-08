@@ -1,19 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { usePlaceApiFilters } from "../../stores/usePlaceFiltersStore";
-import { renderToStaticMarkup } from "react-dom/server";
 import { useGetPlaces } from "../../hooks/useGetPlaces";
-import type { Place } from "../../types";
 
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import { getCategoryIcon } from "../../utils";
 import { attachPinPreview, getPinPreview, setPinPreviewSelected } from "../../pinImages";
+import { createPlaceMarkerElement } from "./placeMarker";
 
 maplibregl.setWorkerUrl(workerUrl);
-
-const MARKER_BASE_CLASS =
-  "flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-lg border border-brand shadow-md";
 
 function setMarkerSelected(element: HTMLElement, selected: boolean) {
   element.classList.toggle("bg-brand/10", !selected);
@@ -23,18 +18,6 @@ function setMarkerSelected(element: HTMLElement, selected: boolean) {
   element.classList.toggle("z-1", selected);
   element.classList.toggle("shadow-md", selected);
   setPinPreviewSelected(element, selected);
-}
-
-// Build each marker's inner HTML once, statically — no createRoot needed.
-function markerElementFor(place: Place): HTMLDivElement {
-  const Icon = getCategoryIcon(place.category); // fallback so unknown categories never crash
-  const iconSvg = renderToStaticMarkup(<Icon className="h-5 w-5" />);
-
-  const element = document.createElement("div");
-  element.className = `${MARKER_BASE_CLASS} bg-brand/10 text-brand`;
-  element.title = place.name;
-  element.innerHTML = iconSvg;
-  return element;
 }
 
 const maptilerKey = import.meta.env.VITE_MAPTILER_KEY;
@@ -112,7 +95,7 @@ export function PlacesMap({ selectedPlaceId, setSelectedPlaceId }: IProps) {
     places.forEach((place) => {
       if (markers.has(place.id)) return;
 
-      const element = markerElementFor(place);
+      const element = createPlaceMarkerElement(place);
       element.style.cursor = "pointer";
 
       element.addEventListener("click", (e) => {

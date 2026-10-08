@@ -2,7 +2,16 @@ import { useLayoutEffect, type RefObject } from 'react';
 
 // Everything below the hero fades up gently the first time it scrolls into view.
 const TARGETS = [
-  ':scope > section:not(.home-hero):not(.home-pillars):not(.home-story)',
+  ':scope > section:not(.home-hero):not(.home-pillars):not(.home-story):not(.home-project):not(.home-mapsection):not(.home-involve):not(.home-closing)',
+  '.home-closing-inner > *',
+  '.home-involve-head',
+  '.home-involve-list > li',
+  '.home-mapsection-card',
+  '.home-mapsection-map',
+  ':scope > .home-project',
+  '.home-project-frame',
+  '.home-project-copy > *',
+  '.home-project-budget li',
   '.home-pillars-list > li',
   ':scope > .home-divider',
   '.home-story-copy',

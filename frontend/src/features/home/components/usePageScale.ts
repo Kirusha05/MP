@@ -16,6 +16,9 @@ export function usePageScale() {
       const scale = width >= MIN_WIDTH ? Math.min(MAX_SCALE, width / DESIGN_WIDTH) : 1;
       root.style.zoom = scale === 1 ? '' : String(scale);
       root.style.setProperty('--page-zoom', String(scale));
+      // One physical screen pixel, in CSS px of the (scaled) page: for hairlines that
+      // must never fall between two pixels (Windows display scaling included).
+      root.style.setProperty('--hairline', `${1 / (scale * window.devicePixelRatio)}px`);
       const header = document.querySelector<HTMLElement>('.app-navbar');
       if (header) header.style.zoom = scale === 1 ? '' : String(1 / scale);
     };
@@ -25,6 +28,7 @@ export function usePageScale() {
       window.removeEventListener('resize', apply);
       root.style.zoom = '';
       root.style.removeProperty('--page-zoom');
+      root.style.removeProperty('--hairline');
       const header = document.querySelector<HTMLElement>('.app-navbar');
       if (header) header.style.zoom = '';
     };

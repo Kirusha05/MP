@@ -1,4 +1,3 @@
-@import "@fontsource/gilda-display/400.css";
 
 .muralis-home {
     --home-display-font: 'Gilda Display', Georgia, serif;
@@ -16,7 +15,8 @@
     box-sizing: border-box
 }
 
-.muralis-home :is(a, button):focus-visible {
+.muralis-home :is(a,
+button):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 5px
 }
@@ -25,11 +25,18 @@
     cursor: pointer
 }
 
-.muralis-home :is(h1, h2, h3, h4, p, figure) {
+.muralis-home :is(h1,
+h2,
+h3,
+h4,
+p,
+figure) {
     margin: 0
 }
 
-.muralis-home :is(h1, h2, h3) {
+.muralis-home :is(h1,
+h2,
+h3) {
     font-family: Georgia, 'Times New Roman', serif;
     font-weight: 400;
     line-height: 1.1
@@ -75,58 +82,12 @@
     color: #8d8066
 }
 
-.home-heading {
-    max-width: 720px
-}
-
-.home-heading h2 {
-    margin-top: 20px
-}
-
-.home-intro {
-    max-width: 690px;
-    margin-top: 22px !important
-}
-
 .home-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 24px;
     margin-top: 30px
-}
-
-.home-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    min-height: 48px;
-    padding: 12px 23px;
-    background: var(--home-ink);
-    color: #fff;
-    border: 1px solid var(--home-ink);
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background .2s
-}
-
-.home-button:hover {
-    background: #365b48
-}
-
-.home-text-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 6px 0;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid #a5ada0
 }
 
 /* ---------- Hero: full-bleed photo fading into the page ---------- */
@@ -150,6 +111,7 @@
 }
 
 /* The photo itself fades out to the left and bottom (mask), so no seam can show. */
+
 .home-hero-media img {
     display: block;
     width: 100%;
@@ -158,12 +120,12 @@
     object-position: 72% 40%;
     filter: sepia(.12) saturate(.96); /* slightly warmer, to match the page palette */
     -webkit-mask-image:
-        linear-gradient(90deg, transparent 0, rgb(0 0 0 / .15) 80px, rgb(0 0 0 / .6) 190px, #000 340px),
-        linear-gradient(0deg, transparent 0, #000 120px);
+    linear-gradient(90deg, transparent 0, rgb(0 0 0 / .15) 80px, rgb(0 0 0 / .6) 190px, #000 340px),
+    linear-gradient(0deg, transparent 0, #000 120px);
     -webkit-mask-composite: source-in;
     mask-image:
-        linear-gradient(90deg, transparent 0, rgb(0 0 0 / .15) 80px, rgb(0 0 0 / .6) 190px, #000 340px),
-        linear-gradient(0deg, transparent 0, #000 120px);
+    linear-gradient(90deg, transparent 0, rgb(0 0 0 / .15) 80px, rgb(0 0 0 / .6) 190px, #000 340px),
+    linear-gradient(0deg, transparent 0, #000 120px);
     mask-composite: intersect
 }
 
@@ -328,55 +290,14 @@
     }
 }
 
-.home-photo {
-    min-width: 0
-}
-
-.home-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    border-radius: 5px
-}
-
-.home-photo figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 4px 16px;
-    padding-top: 10px;
-    font-size: 10px;
-    line-height: 1.6;
-    color: var(--home-muted)
-}
-
-.home-photo figcaption>a {
-    text-decoration: underline;
-    text-underline-offset: 3px
-}
-
-.home-photo-fallback {
-    display: flex;
-    min-height: 280px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    background: #e2e5da;
-    text-align: center;
-    padding: 25px
-}
-
 /* ---------- Scroll reveal (see useScrollReveal.ts) ---------- */
 
 [data-reveal] {
     opacity: 0;
     transform: translateY(24px);
     transition:
-        opacity .9s cubic-bezier(.2, .6, .2, 1),
-        transform .9s cubic-bezier(.2, .6, .2, 1);
+    opacity .9s cubic-bezier(.2, .6, .2, 1),
+    transform .9s cubic-bezier(.2, .6, .2, 1);
     transition-delay: var(--reveal-delay, 0s)
 }
 
@@ -444,6 +365,7 @@
 /* ---------- Arhiva (Despre MURALIS) ---------- */
 
 /* Text lines up with the page content on the left; the photos stretch to the right edge. */
+
 .home-story {
     display: grid;
     grid-template-columns: minmax(320px, 380px) 1fr;
@@ -485,6 +407,7 @@
 }
 
 /* Live numbers from the database, kept small and quiet */
+
 .muralis-home .home-story-stats {
     display: flex;
     gap: 36px;
@@ -512,6 +435,7 @@
 }
 
 /* Count-up: the animated number sits over the invisible final one */
+
 .home-count {
     display: inline-grid
 }
@@ -553,27 +477,31 @@
     align-items: start
 }
 
-/* Photo frames: aged paper (grain + soft stains + darker worn edges), name below the photo */
-.home-story-photo {
+/* Photo frames: aged paper (grain + soft stains + darker worn edges), name below the photo.
+   .home-paper reuses the same paper look elsewhere (the project section). */
+
+.home-story-photo,
+.home-paper {
     display: block;
     padding: 20px 16px 0;
     background-color: #dcc39d;
     background-image:
-        radial-gradient(ellipse at 25% 18%, rgb(255 248 230 / .45), transparent 50%),
-        radial-gradient(ellipse at 85% 90%, rgb(150 105 55 / .22), transparent 55%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .34 0 0 0 0 .18 0 0 1.6 0 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .29 0 0 0 0 .16 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    radial-gradient(ellipse at 25% 18%, rgb(255 248 230 / .45), transparent 50%),
+    radial-gradient(ellipse at 85% 90%, rgb(150 105 55 / .22), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .34 0 0 0 0 .18 0 0 1.6 0 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .29 0 0 0 0 .16 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     /* The stain layer is stretched once over the whole frame (no tiling seams); only the fine grain repeats */
     background-size: auto, auto, 100% 100%, 180px 180px;
     background-repeat: no-repeat, no-repeat, no-repeat, repeat;
     box-shadow:
-        inset 0 0 22px rgb(125 85 40 / .35),
-        0 14px 30px rgb(60 45 30 / .18);
+    inset 0 0 22px rgb(125 85 40 / .35),
+    0 14px 30px rgb(60 45 30 / .18);
     text-decoration: none;
     transition: rotate .5s ease, translate .5s ease, box-shadow .5s ease
 }
 
 /* A slightly hand-placed look; frames straighten on hover */
+
 .home-story-photo:nth-child(1) {
     rotate: -1.2deg
 }
@@ -593,14 +521,15 @@
 }
 
 /* Scroll entrance: each frame is "placed" on the page, one after another */
+
 .home-story-photo[data-reveal] {
     transform: translateY(48px) rotate(-4deg) scale(.95);
     transition:
-        opacity 1s cubic-bezier(.2, .6, .2, 1) var(--reveal-delay, 0s),
-        transform 1.1s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0s),
-        rotate .5s ease,
-        translate .5s ease,
-        box-shadow .5s ease
+    opacity 1s cubic-bezier(.2, .6, .2, 1) var(--reveal-delay, 0s),
+    transform 1.1s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0s),
+    rotate .5s ease,
+    translate .5s ease,
+    box-shadow .5s ease
 }
 
 .home-story-photo[data-reveal].is-revealed {
@@ -614,6 +543,7 @@
 }
 
 /* One warm, archival tone for all photos; full colour on hover */
+
 .home-story-photo img {
     display: block;
     width: 100%;
@@ -670,6 +600,7 @@
 }
 
 /* The right cap is the left one, mirrored */
+
 .home-divider-cap--end {
     transform: scaleX(-1)
 }
@@ -679,16 +610,26 @@
     margin: 0 -1px
 }
 
-/* 1px bronze lines; nudged 1px down to meet the line stubs of the centre motif */
+/* Exactly one physical screen pixel thick (--hairline, set in usePageScale), so the
+   browser never splits the line across two pixels, which made dividers look lighter
+   or darker depending on their position. Nudged down to meet the centre motif. */
+
 .home-divider-line {
     flex: 1;
-    height: 1px;
+    height: var(--hairline, 1px);
     position: relative;
     top: 1px;
     background: #9a7b4f
 }
 
+/* Breathing room when the divider follows a full-width coloured band */
+
+.home-mapsection+.home-divider {
+    margin-top: 72px
+}
+
 /* On scroll it opens from the centre */
+
 .home-divider[data-reveal] {
     transform: scaleX(.6)
 }
@@ -700,13 +641,15 @@
 /* ---------- Despre MURALIS: short note, the full story is on its own page ---------- */
 
 /* Everything centred: kicker, title, description, then the link */
+
 .home-intro-about {
     display: flex;
     flex-direction: column;
     align-items: center;
     max-width: 760px;
     margin: 0 auto;
-    padding: 48px 40px 96px;
+    /* Same space above (to the first divider) and below (to the next one) */
+    padding: 20px 40px 24px;
     text-align: center;
     scroll-margin-top: 64px
 }
@@ -744,421 +687,930 @@
     line-height: 1.8
 }
 
-.home-about {
+/* ---------- Proiect de restaurare ---------- */
+
+/* A warm cream panel with a fine double gold frame, so the project stands out */
+
+.home-project {
+    position: relative;
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 90px
+    grid-template-columns: 6fr 5fr;
+    gap: 56px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 32px auto 104px;
+    padding: 48px 56px;
+    background:
+    radial-gradient(ellipse at 15% 0%, rgb(255 253 247 / .9), transparent 60%),
+    linear-gradient(165deg, #fbf7ee, #f0e7d6);
+    border: 1px solid #c9ad80;
+    box-shadow: 0 18px 40px rgb(90 65 30 / .07)
 }
 
-.home-about-copy {
-    padding-top: 40px
+/* Inner gold line, a few pixels inside the outer one */
+
+.home-project::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgb(201 173 128 / .6);
+    pointer-events: none
 }
 
-.home-about-copy>p+p {
+/* Same aged-paper frame as the archive photos (.home-paper), slightly tilted */
+
+.home-project-frame {
+    width: 100%;
+    max-width: 620px;
+    justify-self: end;
+    padding: 14px 14px 0;
+    rotate: -.6deg
+}
+
+.muralis-home .home-project-frame-caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 2px 14px;
+    font-family: var(--home-display-font);
+    font-size: 16px;
+    color: #3f3122
+}
+
+.home-project-frame-caption small {
+    font-family: var(--font-sans, sans-serif);
+    font-size: 12px;
+    color: #6e5a43
+}
+
+/* Scroll entrance: the panel fades in, the framed photos slide in from the left and settle,
+   the text arrives line by line, the progress bar fills, the budget lines follow one by one */
+
+.home-project[data-reveal] {
+    transform: translateY(32px) scale(.985)
+}
+
+.home-project-frame[data-reveal] {
+    transform: translateX(-48px) rotate(-3deg);
+    transition:
+    opacity 1s cubic-bezier(.2, .6, .2, 1) calc(var(--reveal-delay, 0s) + .15s),
+    transform 1.1s cubic-bezier(.2, .7, .2, 1) calc(var(--reveal-delay, 0s) + .15s)
+}
+
+.home-project-frame[data-reveal].is-revealed {
+    transform: none
+}
+
+.home-project-copy>[data-reveal] {
+    transform: translateY(16px);
+    transition-duration: .8s
+}
+
+.home-project-copy>[data-reveal].is-revealed {
+    transform: none
+}
+
+/* The bar stays empty until its block is revealed, then fills to the real percentage */
+
+.home-project-funding[data-reveal]:not(.is-revealed) .home-project-bar span {
+    width: 0 !important
+}
+
+.home-project-bar span {
+    transition: width 1.6s cubic-bezier(.2, .6, .2, 1) .4s !important
+}
+
+.home-project-budget li[data-reveal] {
+    transform: translateX(-10px);
+    transition-duration: .6s
+}
+
+.home-project-budget li[data-reveal].is-revealed {
+    transform: none
+}
+
+/* The drag handle grows slightly on hover, to invite dragging */
+
+.home-compare:hover .home-compare-handle span {
+    transform: translate(-50%, -50%) scale(1.12)
+}
+
+.home-compare-handle span {
+    transition: transform .3s ease
+}
+
+/* Before / after comparison */
+
+/* Same proportions as the photos (about 16:9), so the whole building stays in view */
+
+.home-compare {
+    position: relative;
+    aspect-ratio: 7/4;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(90 60 30 / .25);
+    user-select: none
+}
+
+.home-compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Barely enlarged: only trims a thin dark border some photos have */
+    transform: scale(1.01)
+}
+
+.home-compare-before {
+    clip-path: inset(0 calc(100% - var(--compare)) 0 0);
+    filter: sepia(.35) saturate(.8)
+}
+
+.home-compare-label {
+    position: absolute;
+    top: 14px;
+    padding: 4px 10px;
+    background: rgb(36 62 52 / .78);
+    color: #f5f2eb;
+    font-size: 11px;
+    letter-spacing: .06em;
+    pointer-events: none
+}
+
+.home-compare-label--before {
+    left: 14px
+}
+
+.home-compare-label--after {
+    right: 14px
+}
+
+.home-compare-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--compare);
+    width: 2px;
+    margin-left: -1px;
+    background: #f5f2eb;
+    box-shadow: 0 0 6px rgb(0 0 0 / .3);
+    pointer-events: none
+}
+
+.home-compare-handle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #f5f2eb;
+    border-radius: 50%;
+    background: rgb(36 62 52 / .85);
+    transform: translate(-50%, -50%)
+}
+
+.home-compare-handle span::before,
+.home-compare-handle span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-top: 1.5px solid #f5f2eb;
+    border-left: 1.5px solid #f5f2eb
+}
+
+.home-compare-handle span::before {
+    left: 9px;
+    transform: translateY(-50%) rotate(-45deg)
+}
+
+.home-compare-handle span::after {
+    right: 9px;
+    transform: translateY(-50%) rotate(135deg)
+}
+
+/* The invisible range input covers the photo and does the dragging */
+
+.home-compare input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize
+}
+
+.muralis-home .home-project-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--home-display-font);
+    font-size: 17px;
+    color: var(--home-muted) !important
+}
+
+.home-project-kicker span {
+    padding: 3px 10px;
+    border: 1px solid #9a7b4f;
+    font-family: var(--font-sans, sans-serif);
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: #9a7b4f
+}
+
+.muralis-home .home-project h2 {
+    margin: 8px 0 8px;
+    font-family: var(--home-display-font);
+    font-size: clamp(1.45rem, 1.8vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -.01em
+}
+
+.muralis-home .home-project-description {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6
+}
+
+.home-project-funding {
+    margin-top: 16px
+}
+
+.muralis-home .home-project-amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    font-family: var(--home-display-font);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--home-ink)
+}
+
+.home-project-amount>span:last-child {
+    font-family: var(--font-sans, sans-serif);
+    font-size: 13px;
+    color: var(--home-muted)
+}
+
+.home-project-bar {
+    height: 3px;
+    margin-top: 10px;
+    background: rgb(154 123 79 / .18)
+}
+
+.home-project-bar span {
+    display: block;
+    height: 100%;
+    background: #9a7b4f;
+    transition: width 1.4s cubic-bezier(.2, .6, .2, 1)
+}
+
+/* One line: "167% finanțat | 2 donatori | 359 zile rămase" */
+
+.muralis-home .home-project-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+    margin: 10px 0 0
+}
+
+.home-project-facts>div {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: 6px;
+    padding: 0 16px
+}
+
+.home-project-facts>div:first-child {
+    padding-left: 0
+}
+
+.home-project-facts>div+div {
+    border-left: 1px solid rgb(154 123 79 / .3)
+}
+
+.muralis-home .home-project-facts dd {
+    margin: 0;
+    font-family: var(--home-display-font);
+    font-size: 17px;
+    color: var(--home-ink)
+}
+
+.home-project-facts dt {
+    font-size: 12px;
+    color: var(--home-muted)
+}
+
+.home-project-budget {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgb(154 123 79 / .25)
+}
+
+.muralis-home .home-project-budget>p {
+    font-family: var(--home-display-font);
+    font-size: 15px;
+    color: #9a7b4f
+}
+
+.muralis-home .home-project-budget ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 28px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none
+}
+
+.home-project-budget li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px dotted rgb(154 123 79 / .45);
+    font-size: 12.5px;
+    color: var(--home-ink)
+}
+
+.home-project-budget li span:last-child {
+    color: var(--home-muted);
+    white-space: nowrap
+}
+
+.home-project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
     margin-top: 20px
 }
 
-.home-team {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin-top: 30px;
-    border-top: 1px solid var(--home-line);
-    padding-top: 25px
-}
+/* ---------- Harta patrimoniului: framed map on the green band, card overlapping it ---------- */
 
-.home-team>strong {
-    font-family: Georgia, serif;
-    font-size: 70px;
-    font-weight: 400;
-    line-height: 1
-}
-
-.home-team>span {
-    font-size: 13px
-}
-
-.home-team b {
-    font-weight: 500;
-    font-size: 11px;
-    letter-spacing: .06em
-}
-
-.home-why {
-    background: #e9ece3
-}
-
-.home-why-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 65px;
-    align-items: center
-}
-
-.home-why-grid .home-photo img {
-    aspect-ratio: 4/3
-}
-
-.home-why-grid .home-heading {
-    margin-bottom: 26px
-}
-
-.home-why-grid p+p {
-    margin-top: 18px
-}
-
-.home-objectives {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-top: 38px
-}
-
-.home-objectives article {
-    padding: 28px 22px;
-    border: 1px solid var(--home-line);
-    border-radius: 7px;
-    background: #faf8f3
-}
-
-.home-objectives article>div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 38px
-}
-
-.home-objectives article>div>span {
-    font-size: 11px;
-    color: #8d8066
-}
-
-.home-objectives h3 {
-    font-size: 24px;
-    margin-bottom: 18px
-}
-
-.home-objectives p {
-    font-size: 13px
-}
-
-.home-building-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 26px;
-    margin-top: 36px
-}
-
-.home-building {
-    border: 1px solid var(--home-line);
-    border-radius: 7px;
-    overflow: hidden;
-    background: #faf8f3
-}
-
-.home-building.is-selected {
-    border-color: #8a9c88
-}
-
-.home-building .home-photo figcaption {
-    padding: 10px 18px
-}
-
-.home-building .home-photo img {
-    border-radius: 0;
-    aspect-ratio: 16/10
-}
-
-.home-building-copy {
-    padding: 24px
-}
-
-.home-building-copy h3 {
-    margin: 12px 0 16px
-}
-
-.home-building-copy>p {
-    font-size: 14px
-}
-
-.home-building-copy button {
-    margin-top: 18px
-}
-
-.home-building-detail {
-    margin-top: 18px !important;
-    padding-top: 18px;
-    border-top: 1px solid var(--home-line)
-}
-
-.home-map-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin: 45px 0 22px
-}
-
-.home-map-heading h3 {
-    font-size: 26px;
-    margin-bottom: 10px
-}
-
-.home-map-heading p {
-    font-size: 13px
-}
-
-.home-map-placeholder {
-    min-height: 350px;
-    padding: 50px 28px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    text-align: center;
-    border: 1px solid #c9d2c1;
-    border-radius: 8px;
-    background-color: #e3e8dc;
-    background-image: linear-gradient(35deg, transparent 48%, #cfd9c8 49%, #cfd9c8 50%, transparent 51%), linear-gradient(125deg, transparent 48%, #d0d9c8 49%, #d0d9c8 50%, transparent 51%);
-    background-size: 170px 140px
-}
-
-.home-map-placeholder p {
-    max-width: 410px;
-    background: #e3e8dc
-}
-
-.home-map-wrap {
-    position: relative;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--home-line)
-}
-
-.home-map {
-    height: 420px;
-    background: #dce3d8
-}
-
-.home-map-caption {
-    position: absolute;
-    bottom: 14px;
-    left: 14px;
-    right: 70px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    background: #faf8f3;
-    padding: 14px 18px;
-    border-radius: 5px;
-    box-shadow: 0 2px 12px #0001;
-    font-size: 12px
-}
-
-.home-map-caption button {
-    text-decoration: underline;
-    text-align: left
-}
-
-.home-map-unavailable {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    background: #e4e9df;
-    padding: 24px;
-    text-align: center
-}
-
-.home-map-pin {
-    width: 34px;
-    height: 34px;
-    background: #243e34;
-    color: white;
-    border: 2px solid white;
-    border-radius: 50%;
-    box-shadow: 0 2px 8px #0003
-}
-
-.home-perspectives {
-    background: #e3e7dc
-}
-
-.home-tabs {
-    display: flex;
-    gap: 10px;
-    margin-top: 35px;
-    border-bottom: 1px solid #bdc8b6
-}
-
-.home-tabs button {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 20px 18px;
-    border-bottom: 3px solid transparent;
-    font-family: Georgia, serif;
-    font-size: 26px
-}
-
-.home-tabs button[aria-selected=true] {
-    border-color: var(--home-ink);
-    background: #f5f2eb
-}
-
-.home-tabs button span {
-    font: 11px Arial, sans-serif
-}
-
-.home-perspective-panel {
-    padding: 34px;
-    background: #f5f2eb;
-    min-height: 310px
-}
-
-.home-perspective-panel h3 {
-    font-size: 32px;
-    margin: 18px 0
-}
-
-.home-perspective-panel>p {
-    max-width: 760px
-}
-
-.home-availability {
-    border-top: 1px solid var(--home-line);
-    margin-top: 25px;
-    padding-top: 18px;
-    font-size: 12px
-}
-
-.home-availability p {
-    margin-top: 6px
-}
-
-.home-opportunities {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 75px
-}
-
-.home-opportunity {
-    border-bottom: 1px solid var(--home-line)
-}
-
-.home-opportunity:first-child {
-    border-top: 1px solid var(--home-line)
-}
-
-.home-opportunity h3 button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    width: 100%;
-    text-align: left;
-    padding: 24px 0;
-    font-size: 23px
-}
-
-.home-opportunity h3 button>span {
-    display: flex;
-    align-items: center;
-    gap: 18px
-}
-
-.home-opportunity small {
-    font: 10px Arial, sans-serif;
-    color: #897d66
-}
-
-.home-opportunity-body {
-    padding: 0 0 25px 32px;
-    font-size: 14px
-}
-
-.home-opportunity-body h4 {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 12px
-}
-
-.home-opportunity-body ul {
-    list-style: disc;
-    padding-left: 20px;
-    margin: 18px 0
-}
-
-.home-note {
-    font-size: 12px;
-    border-left: 2px solid #a1af93;
-    padding-left: 15px
-}
-
-.home-final {
-    background: #243e34;
+.home-mapsection {
+    padding: 96px 40px;
+    background: var(--home-ink);
     color: #f5f2eb
 }
 
-.home-final>.home-section {
+/* The composition: map window on the right, text card overlapping its left edge */
+
+.home-mapsection-stage {
+    position: relative;
+    max-width: 1200px;
+    height: 540px;
+    margin: 0 auto
+}
+
+.home-mapsection-map {
+    position: absolute;
+    inset: 0 0 0 240px;
+    padding: 8px;
+    border: 1px solid rgb(196 165 116 / .75)
+}
+
+.home-mapsection-map .home-heritage-map {
+    height: 100%
+}
+
+.home-mapsection-map[data-reveal] {
+    transform: translateX(32px)
+}
+
+.home-mapsection-map[data-reveal].is-revealed {
+    transform: none
+}
+
+.home-mapsection-card {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 2;
+    width: 380px;
+    padding: 40px 36px 36px;
+    translate: 0 -50%;
+    background: rgb(36 62 52 / .96);
+    border: 1px solid #c4a574;
+    box-shadow: 0 24px 50px rgb(15 25 20 / .35)
+}
+
+/* Inner gold line */
+
+.home-mapsection-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgb(196 165 116 / .45);
+    pointer-events: none
+}
+
+.home-mapsection-card[data-reveal] {
+    transform: translateY(28px)
+}
+
+.home-mapsection-card[data-reveal].is-revealed {
+    transform: none
+}
+
+.muralis-home .home-mapsection-kicker {
+    font-family: var(--home-display-font);
+    font-size: 18px;
+    color: #c4a574 !important
+}
+
+.muralis-home .home-mapsection h2 {
+    margin: 10px 0 16px;
+    font-family: var(--home-display-font);
+    font-size: clamp(1.8rem, 2.2vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+    color: #f5f2eb
+}
+
+.home-mapsection h2 span,
+.home-mapsection h2 em {
+    display: block
+}
+
+.home-mapsection h2 em {
+    font-style: normal;
+    color: #c4a574
+}
+
+.muralis-home .home-mapsection-card>p:not(.home-mapsection-kicker):not(.home-mapsection-count) {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgb(245 242 235 / .72)
+}
+
+.muralis-home .home-mapsection-count {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 20px;
+    font-family: var(--home-display-font);
+    font-size: 28px;
+    color: #f5f2eb
+}
+
+.home-mapsection-count>span:last-child {
+    font-family: var(--font-sans, sans-serif);
+    font-size: 13px;
+    color: rgb(245 242 235 / .6)
+}
+
+/* Gold button on green */
+
+.home-mapsection-button {
+    margin-top: 22px;
+    background: #c4a574;
+    border-color: #c4a574;
+    color: var(--home-ink)
+}
+
+.home-mapsection-button:hover {
+    background: #d6bc8e;
+    border-color: #d6bc8e
+}
+
+.home-mapsection-button svg {
+    transition: transform .25s ease
+}
+
+.home-mapsection-button:hover svg {
+    transform: translateX(4px)
+}
+
+.home-heritage-map {
+    position: relative;
+    height: 540px;
+    background: #ebe5d8
+}
+
+.home-heritage-map-canvas {
+    width: 100%;
+    height: 100%
+}
+
+/* Softer, warmer map tiles (less yellow), closer to the site's cream; pins are not affected */
+
+.home-heritage-map .maplibregl-canvas {
+    filter: grayscale(.35) sepia(.12) brightness(1.03) contrast(.95)
+}
+
+.muralis-home .home-heritage-map-error {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--home-muted)
+}
+
+/* The pins are the Explore map's category pins; on hover they fill with green.
+   (No transform here: the map positions its markers with transform.) */
+
+.home-heritage-pin {
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease
+}
+
+.home-heritage-pin:not(.pin-preview-host--zoomed):hover {
+    background-color: var(--color-brand) !important;
+    color: #fff !important
+}
+
+/* Name label on hover */
+
+.home-heritage-popup .maplibregl-popup-content {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 2px;
+    background: var(--home-ink);
+    box-shadow: 0 8px 22px rgb(0 0 0 / .2);
+    white-space: nowrap
+}
+
+.home-heritage-popup .maplibregl-popup-tip {
+    display: none
+}
+
+.home-heritage-popup strong {
+    font-family: var(--home-display-font);
+    font-size: 14px;
+    font-weight: 400;
+    color: #f5f2eb
+}
+
+.home-heritage-popup span {
+    font-size: 11px;
+    color: #c4a574
+}
+
+/* ---------- Implică-te: four ways to help ---------- */
+
+.home-involve {
+    position: relative;
+    isolation: isolate;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 40px 72px
+}
+
+/* Faint cathedral photo behind the heading, fading out on every side (like the hero) */
+
+.home-involve-backdrop {
+    position: absolute;
+    inset: -24px 0 auto;
+    z-index: -1;
+    height: 440px;
+    pointer-events: none;
+    /* Fade on the container, so it stays centred on the title */
+    -webkit-mask-image: radial-gradient(ellipse 55% 65% at 50% 40%, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse 55% 65% at 50% 40%, #000 25%, transparent 75%)
+}
+
+/* The dome sits at 47% of the photo's width: shifted so it is centred behind the title */
+
+.home-involve-backdrop img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    transform: translateX(2.9%);
+    opacity: .32;
+    filter: sepia(.85) saturate(1.25) hue-rotate(-10deg) brightness(1.02)
+}
+
+.muralis-home .home-involve-credit {
+    margin-top: 18px;
+    text-align: right;
+    font-size: 10px;
+    color: var(--home-muted)
+}
+
+.home-involve-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px
+}
+
+.home-involve-head {
+    text-align: center
+}
+
+.muralis-home .home-involve-kicker {
+    font-family: var(--home-display-font);
+    font-size: 19px;
+    color: var(--home-muted)
+}
+
+.muralis-home .home-involve h2 {
+    margin-top: 8px;
+    font-family: var(--home-display-font);
+    font-size: clamp(1.9rem, 2.6vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -.01em
+}
+
+.home-involve h2 span,
+.home-involve h2 em {
+    display: block
+}
+
+/* Black title: it stays clearly readable over the photo */
+
+.muralis-home .home-involve h2 {
+    color: #1b1b1b
+}
+
+.home-involve h2 em {
+    font-style: normal;
+    color: #1b1b1b
+}
+
+.muralis-home .home-involve-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none
+}
+
+.home-involve-list>li {
+    display: flex
+}
+
+/* Cream card with a fine gold frame (outer line + inner line) */
+
+.home-involve-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 26px 22px 20px;
+    background: linear-gradient(170deg, rgb(251 247 238 / .96), rgb(243 236 221 / .96));
+    border: 1px solid rgb(201 173 128 / .7);
+    color: inherit;
+    text-decoration: none;
+    transition: translate .35s ease, box-shadow .35s ease, border-color .35s ease
+}
+
+.home-involve-card::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgb(201 173 128 / .35);
+    pointer-events: none;
+    transition: border-color .35s ease
+}
+
+.home-involve-card:hover {
+    translate: 0 -6px;
+    border-color: #b8975f;
+    box-shadow: 0 18px 36px rgb(90 65 30 / .12)
+}
+
+.home-involve-card:hover::before {
+    border-color: rgb(184 151 95 / .7)
+}
+
+.home-involve-card svg {
+    color: #9a7b4f
+}
+
+.muralis-home .home-involve-card h3 {
+    margin-top: 14px;
+    font-family: var(--home-display-font);
+    font-size: 15px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--home-ink)
+}
+
+.muralis-home .home-involve-card>p {
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.6
+}
+
+.muralis-home .home-involve-card ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none
+}
+
+.home-involve-card ul li {
+    position: relative;
+    padding: 5px 0 5px 16px;
+    border-top: 1px dotted rgb(154 123 79 / .4);
+    font-size: 12.5px;
+    color: var(--home-ink)
+}
+
+/* Small bronze diamond instead of a bullet */
+
+.home-involve-card ul li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 5px;
+    height: 5px;
+    background: #9a7b4f;
+    transform: translateY(-50%) rotate(45deg)
+}
+
+.home-involve-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .03em;
+    color: var(--home-ink)
+}
+
+.home-involve-action svg {
+    transition: transform .25s ease
+}
+
+.home-involve-card:hover .home-involve-action svg {
+    transform: translateX(4px)
+}
+
+/* ---------- Final: sunset photo fading into the green, closing words ---------- */
+
+.home-closing {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 50px
+    min-height: 500px;
+    overflow: hidden;
+    background: var(--home-ink);
+    color: #f5f2eb
 }
 
-.home-final .home-kicker,
-.home-final p {
-    color: #d4ddcf !important
+/* Larger photo area; overflow is clipped so nothing can show past its edges */
+.home-closing-photo {
+    position: absolute;
+    inset: 0 0 0 30%;
+    z-index: -1;
+    overflow: hidden
 }
 
-.home-final h2 {
-    margin: 22px 0
+.home-closing-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 28%;
+    /* Softer, quieter colours, closer to the page palette */
+    filter: saturate(.6) sepia(.25) brightness(.88) contrast(.92);
+    opacity: .85;
+    /* The photo melts into the green on the left */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .35) 120px, rgb(0 0 0 / .85) 300px, #000 460px);
+    mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .35) 120px, rgb(0 0 0 / .85) 300px, #000 460px)
 }
 
-.home-final p {
-    max-width: 550px
+/* A light green veil keeps the photo in the page's palette */
+
+.home-closing-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--home-ink) 0, rgb(36 62 52 / .4) 45%, rgb(36 62 52 / .22) 100%)
 }
 
-.home-final .home-actions {
-    flex-direction: column;
-    align-items: flex-start;
-    flex-shrink: 0;
-    margin: 0
+.home-closing-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 88px 40px
 }
 
-.home-final .home-button {
-    background: #f5f2eb;
-    color: #243e34
+.home-closing-inner>* {
+    max-width: 520px
 }
 
-.home-final .home-button:hover {
-    background: #e0e7d8
+.muralis-home .home-closing-kicker {
+    font-family: var(--home-display-font);
+    font-size: 19px;
+    color: #c4a574 !important
 }
 
-.home-final .home-scope {
-    max-width: none;
-    text-align: center;
-    font-size: 11px;
-    border-top: 1px solid #546b5b;
-    padding: 18px 25px
+/* Large decorative quotation mark hanging at the top-left corner of the "F"
+   (more specific than ".home-closing h2 span", which makes the title lines blocks) */
+.home-closing h2>span:first-child {
+    position: relative
+}
+
+.home-closing h2 .home-closing-quote {
+    position: absolute;
+    top: -.1em;
+    right: 100%;
+    display: block;
+    margin-right: .08em;
+    font-size: 1.9em;
+    line-height: 1;
+    color: #c4a574
+}
+
+.muralis-home .home-closing h2 {
+    margin: 12px 0 20px;
+    font-family: var(--home-display-font);
+    font-size: clamp(2.2rem, 3.2vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    color: #f5f2eb
+}
+
+.home-closing h2 span,
+.home-closing h2 em {
+    display: block
+}
+
+.home-closing h2 em {
+    font-style: normal;
+    color: #c4a574
+}
+
+.muralis-home .home-closing-inner>p:not(.home-closing-kicker) {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgb(245 242 235 / .78)
+}
+
+.home-closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px
+}
+
+.home-closing-primary {
+    background: #c4a574;
+    border-color: #c4a574;
+    color: var(--home-ink)
+}
+
+.home-closing-primary:hover {
+    background: #d6bc8e;
+    border-color: #d6bc8e
+}
+
+.home-closing-primary svg {
+    transition: transform .25s ease
+}
+
+.home-closing-primary:hover svg {
+    transform: translateX(4px)
+}
+
+.home-closing-secondary {
+    background: transparent;
+    border-color: rgb(245 242 235 / .45);
+    color: #f5f2eb
+}
+
+.home-closing-secondary:hover {
+    background: rgb(245 242 235 / .08);
+    border-color: #f5f2eb
 }
 
 @media(min-width:769px) {
+
     #exploreaza-orasul {
         padding-top: 20px
     }
 }
 
 @media(max-width:1000px) {
+
     .home-hero-media {
         left: 34%
+    }
+
+    .muralis-home .home-involve-list {
+        grid-template-columns: repeat(2, 1fr)
     }
 
     .muralis-home .home-pillars-list {
@@ -1168,34 +1620,16 @@
     .home-pillars-list li {
         padding: 36px 12px 32px
     }
-
-    .home-objectives {
-        grid-template-columns: repeat(2, 1fr)
-    }
-
-    .home-about,
-    .home-opportunities {
-        gap: 40px
-    }
-
-    .home-why-grid {
-        gap: 35px
-    }
 }
 
 @media(max-width:768px) {
+
     .home-section {
         padding: 52px 22px
     }
 
-    .home-about,
-    .home-why-grid,
-    .home-opportunities {
-        grid-template-columns: 1fr;
-        gap: 32px
-    }
-
     /* Photo on top, fading down into the text */
+
     .home-hero {
         display: block;
         min-height: 0
@@ -1212,7 +1646,6 @@
         mask-image: linear-gradient(0deg, transparent 0, #000 45%)
     }
 
-
     .home-hero-media figcaption {
         right: 22px;
         bottom: 6px;
@@ -1226,6 +1659,7 @@
     }
 
     /* Small enough for "Chișinăul de mâine." to stay on one line */
+
     .muralis-home .home-hero h1 {
         font-size: min(2.5rem, 9.6vw)
     }
@@ -1239,15 +1673,124 @@
         align-items: stretch
     }
 
-
     .home-intro-about {
         margin: 0 22px;
-        padding: 32px 0 64px;
+        padding: 16px 0 20px;
         border-top: 0
     }
 
     .muralis-home .home-intro-about p:not(.home-intro-about-kicker) {
         padding-top: 20px
+    }
+
+    .home-project {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin: 24px 16px 64px;
+        padding: 28px 20px
+    }
+
+    .home-project-frame {
+        padding: 8px 8px 0;
+        rotate: 0deg
+    }
+
+    .muralis-home .home-project-budget ul {
+        grid-template-columns: 1fr
+    }
+
+    /* On phones the card sits above the map instead of over it */
+
+    .home-mapsection {
+        padding: 0 0 40px
+    }
+
+    .home-mapsection-stage {
+        display: flex;
+        flex-direction: column-reverse;
+        height: auto
+    }
+
+    .home-mapsection-map {
+        position: relative;
+        inset: auto;
+        margin: 0 16px;
+        padding: 6px
+    }
+
+    .home-mapsection-card {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: auto;
+        margin: 0;
+        translate: none;
+        box-shadow: none;
+        border: 0;
+        padding: 48px 22px 32px
+    }
+
+    .home-mapsection-card::before {
+        display: none
+    }
+
+    .home-mapsection-map .home-heritage-map {
+        height: 380px
+    }
+
+    .home-involve {
+        padding: 16px 22px 56px
+    }
+
+    .home-involve-backdrop {
+        height: 300px
+    }
+
+    .muralis-home .home-involve-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 36px
+    }
+
+    /* On phones the photo sits on top, fading down into the green */
+
+    .home-closing {
+        display: block;
+        min-height: 0
+    }
+
+    .home-closing-photo {
+        position: relative;
+        inset: auto;
+        height: 240px
+    }
+
+    .home-closing-photo img {
+        -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 60%);
+        mask-image: linear-gradient(0deg, transparent 0, #000 60%)
+    }
+
+    .home-closing-photo::after {
+        background: none
+    }
+
+    .home-closing-inner {
+        padding: 8px 22px 56px
+    }
+
+    /* No room on the left on phones: the quote mark sits inline before the "F" */
+    .home-closing h2 .home-closing-quote {
+        position: static;
+        display: inline-block;
+        margin-right: .08em;
+        font-size: 1.5em;
+        line-height: 0;
+        vertical-align: -.1em
+    }
+
+    .home-closing-actions {
+        flex-direction: column;
+        align-items: stretch
     }
 
     .home-story {
@@ -1306,79 +1849,5 @@
     .muralis-home .home-pillars-list p {
         max-width: none;
         margin-top: 4px
-    }
-
-    .home-about-copy {
-        padding: 0
-    }
-
-    .home-why-grid .home-photo {
-        order: 2
-    }
-
-    .home-why-grid .home-photo img {
-        aspect-ratio: 4/3
-    }
-
-    .home-building-grid {
-        grid-template-columns: 1fr
-    }
-
-    .home-map-heading,
-    .home-final>.home-section {
-        flex-direction: column;
-        align-items: flex-start
-    }
-
-    .home-tabs button {
-        font-size: 21px;
-        padding: 18px 10px
-    }
-
-    .home-perspective-panel {
-        padding: 25px 20px;
-        min-height: 390px
-    }
-
-    .home-perspective-panel h3 {
-        font-size: 27px
-    }
-
-    .home-objectives article {
-        padding: 22px 18px
-    }
-
-    .home-objectives h3 {
-        font-size: 22px
-    }
-
-    .home-objectives article>div {
-        margin-bottom: 24px
-    }
-
-    .home-final .home-actions {
-        gap: 18px
-    }
-
-    .home-map-caption {
-        font-size: 11px
-    }
-
-    .home-map {
-        height: 360px
-    }
-}
-
-@media(max-width:380px) {
-    .home-objectives {
-        grid-template-columns: 1fr
-    }
-
-    .home-tabs button {
-        font-size: 19px
-    }
-
-    .home-tabs button span {
-        display: none
     }
 }
