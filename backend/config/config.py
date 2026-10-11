@@ -87,11 +87,25 @@ class CorsConfig(BaseSettings):
     )
 
 
+class RoutingConfig(BaseSettings):
+    API_KEY: str = ""
+    BASE_URL: str = "https://api.openrouteservice.org"
+    PROFILE: str = "foot-walking"
+    TIMEOUT_S: float = 10.0
+
+    model_config = SettingsConfigDict(
+        env_prefix="ROUTING_",
+        env_file=load_environment_from_file(),
+        extra="ignore",
+    )
+
+
 class Config(BaseSettings):
     MODE: Mode = get_environment()
     MONGO: MongoConfig = MongoConfig()
     AUTH0: Auth0Config = Auth0Config()
     CORS: CorsConfig = CorsConfig()
+    ROUTING: RoutingConfig = RoutingConfig()
 
     model_config = SettingsConfigDict(
         env_file=load_environment_from_file(),

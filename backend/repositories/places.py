@@ -109,6 +109,14 @@ class PlacesRepository:
         ).to_list(length=None)
         return {str(doc["_id"]): doc["name"] for doc in documents}
 
+    async def get_coordinates(self, ids: list[str]) -> dict[str, tuple[float, float]]:
+        """Maps each existing place id to its (lon, lat). Unknown or invalid ids are left out."""
+        object_ids = [oid for oid in (self._object_id(id) for id in set(ids)) if oid is not None]
+        documents = await self.collection.find(
+            {"_id": {"$in": object_ids}}, {"latitude": 1, "longitude": 1}
+        ).to_list(length=None)
+        return {str(doc["_id"]): (doc["longitude"], doc["latitude"]) for doc in documents}
+
     async def create(self, doc: dict) -> Place:
         insert_result = await self.collection.insert_one(doc)
         place = await self.get_by_id(str(insert_result.inserted_id))

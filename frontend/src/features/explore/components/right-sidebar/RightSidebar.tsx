@@ -3,18 +3,68 @@ import { Button } from "@/components/ui";
 import { useGetPlace } from "../../hooks/useGetPlace";
 import { XIcon } from "lucide-react";
 import PlaceDetails from "./PlaceDetails";
+import { useGetTour } from "@/features/tours/hooks/useGetTour";
+import { TourDetails } from "@/features/tours/components/TourDetails";
 
 const DEFAULT_WIDTH = 450;
 const MIN_WIDTH = 400;
 const MAX_WIDTH = 600;
 
-interface IProps {
-  selectedPlaceId: string;
-  setSelectedPlaceId(id: string | null): void;
+const PlacePanel = ({ placeId }: { placeId: string }) => {
+  const { data: place, isLoading, isError } = useGetPlace(placeId);
+
+  return (
+    <>
+      {isLoading && (
+        <p className="text-sm text-muted-foreground">Se încarcă...</p>
+      )}
+      {isError && (
+        <p className="text-sm text-destructive">
+          Locul nu a putut fi încărcat...
+        </p>
+      )}
+      {place && <PlaceDetails place={place} />}
+    </>
+  );
+};
+
+interface TourPanelProps {
+  tourId: string;
+  onSelectPlace(id: string): void;
 }
 
-export const RightSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) => {
-  const { data: place, isLoading, isError } = useGetPlace(selectedPlaceId);
+const TourPanel = ({ tourId, onSelectPlace }: TourPanelProps) => {
+  const { data: tour, isLoading, isError } = useGetTour(tourId);
+
+  return (
+    <>
+      {isLoading && (
+        <p className="text-sm text-muted-foreground">Se încarcă...</p>
+      )}
+      {isError && (
+        <p className="text-sm text-destructive">
+          Turul nu a putut fi încărcat...
+        </p>
+      )}
+      {tour && <TourDetails tour={tour} onSelectPlace={onSelectPlace} />}
+    </>
+  );
+};
+
+interface IProps {
+  selectedPlaceId: string | null;
+  setSelectedPlaceId(id: string | null): void;
+  selectedTourId: string | null;
+  setSelectedTourId(id: string | null): void;
+}
+
+// Shows the selected place; with no place selected, the selected tour.
+export const RightSidebar = ({
+  selectedPlaceId,
+  setSelectedPlaceId,
+  selectedTourId,
+  setSelectedTourId,
+}: IProps) => {
   const [width, setWidth] = useState(DEFAULT_WIDTH);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -32,8 +82,10 @@ export const RightSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) =>
     };
   }, [isDragging]);
 
+  // Closing a place goes back to the tour it was opened from, if any
   const closeSidebarHandler = () => {
-    setSelectedPlaceId(null);
+    if (selectedPlaceId) setSelectedPlaceId(null);
+    else setSelectedTourId(null);
   }
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -70,16 +122,14 @@ export const RightSidebar = ({ selectedPlaceId, setSelectedPlaceId }: IProps) =>
       <Button onClick={closeSidebarHandler} variant="ghost" className="absolute top-4 right-2" size="icon-sm">
         <XIcon />
       </Button>
-      
-      {isLoading && (
-        <p className="text-sm text-muted-foreground">Se încarcă...</p>
+
+      {selectedPlaceId ? (
+        <PlacePanel placeId={selectedPlaceId} />
+      ) : (
+        selectedTourId && (
+          <TourPanel tourId={selectedTourId} onSelectPlace={setSelectedPlaceId} />
+        )
       )}
-      {isError && (
-        <p className="text-sm text-destructive">
-          Locul nu a putut fi încărcat...
-        </p>
-      )}
-      {place && <PlaceDetails place={place} />}
     </div>
   );
 };

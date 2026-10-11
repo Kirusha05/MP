@@ -31,6 +31,7 @@ async def init_db():
 
         db = mongo_client[config.MONGO.DATABASE]
         await db["projects"].create_index("place_id", unique=True)  # one project per place
+        await db["tours"].create_index("place_ids")
         await db["donations"].create_index([("project_id", 1), ("status", 1), ("paid_at", -1)])
 
 

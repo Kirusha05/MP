@@ -2,7 +2,8 @@ from fastapi import APIRouter, Query
 from config import DbSession
 from models import Place, CreatePlaceRequest, PlaceFilters, UpdatePlaceRequest
 from routes.deps.auth import CurrentUser
-from usecases import PlacesUseCase
+from services import Routing
+from usecases import PlacesUseCase, ToursUseCase
 
 
 router = APIRouter()
@@ -41,9 +42,15 @@ async def update_place(
     request_body: UpdatePlaceRequest,
     db: DbSession,
     user: CurrentUser,
+    routing: Routing,
 ) -> Place:
     places_use_case = PlacesUseCase(db)
-    return await places_use_case.update_place(place_id, request_body, user)
+    place = await places_use_case.update_place(place_id, request_body, user)
+
+    # Tour routes depend on their stops' coordinates
+    if "latitude" in request_body.model_fields_set or "longitude" in request_body.model_fields_set:
+        await ToursUseCase(db, routing).recompute_tours_for_place(place_id)
+    return place
 
 
 @router.delete("/{place_id}", status_code=204)
