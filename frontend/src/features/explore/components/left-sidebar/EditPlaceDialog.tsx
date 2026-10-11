@@ -14,6 +14,8 @@ import {
 } from "@/components/ui";
 import { PlaceStatus, type Place, type UpdatePlaceRequest } from "../../types";
 import { useUpdatePlace } from "../../hooks/useUpdatePlace";
+import { useIsPickingOnMap } from "../../stores/useMapPickStore";
+import { PickOnMapButton } from "./PickOnMapButton";
 
 type FormState = {
   name: string;
@@ -92,6 +94,7 @@ interface IProps {
 export function EditPlaceDialog({ place, open, onOpenChange }: IProps) {
   const [form, setForm] = useState<FormState>(() => placeToForm(place));
   const { mutate, isPending } = useUpdatePlace();
+  const isPicking = useIsPickingOnMap();
 
   const updateField = (field: keyof FormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -125,7 +128,7 @@ export function EditPlaceDialog({ place, open, onOpenChange }: IProps) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open && !isPicking} onOpenChange={handleOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Editează locul</DialogTitle>
@@ -167,6 +170,15 @@ export function EditPlaceDialog({ place, open, onOpenChange }: IProps) {
               />
             </div>
           </div>
+          <PickOnMapButton
+            onPick={({ latitude, longitude }) =>
+              setForm((current) => ({
+                ...current,
+                latitude: String(latitude),
+                longitude: String(longitude),
+              }))
+            }
+          />
           <div className="space-y-1.5">
             <Label htmlFor="edit-place-category">Categorie</Label>
             <Input

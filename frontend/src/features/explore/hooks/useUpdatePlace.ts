@@ -12,6 +12,8 @@ export const useUpdatePlace = () => {
       updatePlace(auth, placeId, body),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["places"] });
+      // New coordinates make the backend recompute the routes of tours through this place
+      queryClient.invalidateQueries({ queryKey: ["tours"] });
     },
   });
 };

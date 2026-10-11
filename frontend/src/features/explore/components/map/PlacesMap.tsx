@@ -7,6 +7,9 @@ import type { PlaceFilters } from "../../types";
 import type { SidebarMode } from "../left-sidebar/LeftSidebar";
 import { useGetTour } from "@/features/tours/hooks/useGetTour";
 import { useTourEditorStore } from "@/features/tours/stores/useTourEditorStore";
+import { useIsPickingOnMap, useMapPickStore } from "../../stores/useMapPickStore";
+import { MousePointerClick } from "lucide-react";
+import { Button } from "@/components/ui";
 
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -100,9 +103,13 @@ export function PlacesMap({ mode, selectedPlaceId, setSelectedPlaceId, selectedT
   const { data: selectedTour } = useGetTour(selectedTourId);
   const tourDraft = useTourEditorStore((state) => state.draft);
   const fittedRouteKeyRef = useRef<string | null>(null);
+  const isPicking = useIsPickingOnMap();
+  const cancelPicking = useMapPickStore((state) => state.cancel);
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<Map<string, maplibregl.Marker>>(new Map());
+  // What each marker was built from, so edited places get rebuilt
+  const markerSignaturesRef = useRef<Map<string, string>>(new Map());
   const [mapLoaded, setMapLoaded] = useState(false);
   const selectedPlaceIdRef = useRef(selectedPlaceId);
   selectedPlaceIdRef.current = selectedPlaceId;
@@ -133,7 +140,13 @@ export function PlacesMap({ mode, selectedPlaceId, setSelectedPlaceId, selectedT
     });
 
     // MapLibre doesn't fire "click" after a drag/pan, and marker clicks stop propagation
-    map.on("click", () => {
+    map.on("click", (e) => {
+      // "Select on map" from the place dialogs takes the click's coordinates
+      const { onPick, pick } = useMapPickStore.getState();
+      if (onPick) {
+        pick({ latitude: e.lngLat.lat, longitude: e.lngLat.lng });
+        return;
+      }
       setSelectedPlaceId(null);
     });
 
@@ -144,6 +157,7 @@ export function PlacesMap({ mode, selectedPlaceId, setSelectedPlaceId, selectedT
     return () => {
       markersRef.current.forEach((marker) => marker.remove());
       markersRef.current.clear();
+      markerSignaturesRef.current.clear();
       map.remove();
       mapRef.current = null;
       setMapLoaded(false);
@@ -156,22 +170,36 @@ export function PlacesMap({ mode, selectedPlaceId, setSelectedPlaceId, selectedT
     if (!map || !mapLoaded || !places) return;
 
     const markers = markersRef.current;
+    const signatures = markerSignaturesRef.current;
     const placeIds = new Set(places.map((place) => place.id));
 
     markers.forEach((marker, id) => {
       if (!placeIds.has(id)) {
         marker.remove();
         markers.delete(id);
+        signatures.delete(id);
       }
     });
 
     places.forEach((place) => {
-      if (markers.has(place.id)) return;
+      // Everything the marker shows: its position, icon, popup and preview
+      const signature = [place.latitude, place.longitude, place.name, place.category].join("|");
+      const existing = markers.get(place.id);
+      if (existing && signatures.get(place.id) === signature) return;
+
+      // The place was edited (e.g. new coordinates): rebuild its marker
+      const previous = existing?.getLngLat();
+      const moved =
+        previous !== undefined &&
+        (previous.lat !== place.latitude || previous.lng !== place.longitude);
+      existing?.remove();
 
       const element = createPlaceMarkerElement(place);
       element.style.cursor = "pointer";
 
       element.addEventListener("click", (e) => {
+        // While picking coordinates, let the click through to the map
+        if (useMapPickStore.getState().onPick) return;
         e.stopPropagation();
         // While a tour is being edited, clicking a place appends it as the next stop
         const editor = useTourEditorStore.getState();
@@ -215,6 +243,12 @@ export function PlacesMap({ mode, selectedPlaceId, setSelectedPlaceId, selectedT
       if (selected) marker.togglePopup();
 
       markers.set(place.id, marker);
+      signatures.set(place.id, signature);
+
+      // Follow the selected place to its new position
+      if (moved && selected) {
+        map.easeTo({ center: [place.longitude, place.latitude], duration: 600 });
+      }
     });
   }, [places, mapLoaded]);
 
@@ -338,5 +372,36 @@ export function PlacesMap({ mode, selectedPlaceId, setSelectedPlaceId, selectedT
     });
   }, [shownStopIds, selectedTour, tourDraft, places, mapLoaded]);
 
-  return <div ref={mapContainer} className="h-full w-full" />;
+  // Effect 6: crosshair cursor and Esc to cancel while picking coordinates
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !isPicking) return;
+
+    const canvas = map.getCanvas();
+    canvas.style.cursor = "crosshair";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") cancelPicking();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      canvas.style.cursor = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isPicking, cancelPicking]);
+
+  return (
+    <div className="relative h-full w-full">
+      <div ref={mapContainer} className="h-full w-full" />
+      {isPicking && (
+        <div className="absolute top-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 rounded-lg border bg-background/95 px-4 py-2 text-sm shadow-md backdrop-blur">
+          <MousePointerClick className="h-4 w-4 shrink-0 text-brand" />
+          <span>Apasă pe hartă pentru a selecta coordonatele.</span>
+          <Button variant="outline" size="sm" className="cursor-pointer" onClick={cancelPicking}>
+            Anulează
+          </Button>
+        </div>
+      )}
+    </div>
+  );
 }

@@ -16,6 +16,8 @@ import {
 } from "@/components/ui";
 import { PlaceStatus, type CreatePlaceRequest } from "../../types";
 import { useCreatePlace } from "../../hooks/useCreatePlace";
+import { useIsPickingOnMap } from "../../stores/useMapPickStore";
+import { PickOnMapButton } from "./PickOnMapButton";
 
 const INITIAL_FORM = {
   name: "",
@@ -80,6 +82,7 @@ export function AddPlaceDialog() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(INITIAL_FORM);
   const { mutate, isPending } = useCreatePlace();
+  const isPicking = useIsPickingOnMap();
 
   const updateField = (field: keyof typeof INITIAL_FORM, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -110,7 +113,7 @@ export function AddPlaceDialog() {
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open && !isPicking} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button className="bg-brand cursor-pointer hover:bg-brand-hover">
           <Plus className="h-4 w-4" />
@@ -164,6 +167,15 @@ export function AddPlaceDialog() {
               />
             </div>
           </div>
+          <PickOnMapButton
+            onPick={({ latitude, longitude }) =>
+              setForm((current) => ({
+                ...current,
+                latitude: String(latitude),
+                longitude: String(longitude),
+              }))
+            }
+          />
           <div className="space-y-1.5">
             <Label htmlFor="place-category">Categorie</Label>
             <Input

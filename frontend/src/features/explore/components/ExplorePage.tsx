@@ -1,17 +1,23 @@
 import { LeftSidebar, type SidebarMode } from "./left-sidebar/LeftSidebar";
 import { RightSidebar } from "./right-sidebar/RightSidebar";
 import { PlacesMap } from "./map/PlacesMap";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTourEditorStore } from "@/features/tours/stores/useTourEditorStore";
+import { useMapPickStore } from "../stores/useMapPickStore";
 
 export function ExplorePage() {
   const [mode, setMode] = useState<SidebarMode>("places");
   const [selectedPlaceId, setSelectedPlaceId] = useState<null | string>(null);
   const [selectedTourId, setSelectedTourId] = useState<null | string>(null);
   const closeTourEditor = useTourEditorStore((state) => state.close);
+  const cancelPicking = useMapPickStore((state) => state.cancel);
+
+  // Leaving the page mid-pick would leave the map in pick mode on return
+  useEffect(() => cancelPicking, [cancelPicking]);
 
   const changeMode = (next: SidebarMode) => {
     setMode(next);
+    cancelPicking(); // the place dialogs live in the places view
     if (next === "places") {
       setSelectedTourId(null);
       closeTourEditor();
