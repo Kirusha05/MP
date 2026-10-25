@@ -10,6 +10,8 @@ export const useCurrentUser = () => {
     queryFn: () => getCurrentUser(auth),
     // The query will not run until Auth0 will stop loading and the user will be confirmed to be authenticated
     enabled: !auth.isLoading && auth.isAuthenticated,
-    staleTime: 3 * 3600 * 1000 // 3 hours
+    staleTime: 3 * 3600 * 1000, // 3 hours
+    // An expired session is handled by logging out locally, no error popup needed
+    meta: { silent: true },
   });
 };

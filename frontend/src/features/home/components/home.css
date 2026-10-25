@@ -640,18 +640,107 @@ h3) {
 
 /* ---------- Despre MURALIS: short note, the full story is on its own page ---------- */
 
-/* Everything centred: kicker, title, description, then the link */
+/* The upper part of the Triumphal Arch on the left, large and fading into the page;
+   the text on the right, kept separate from it */
 
 .home-intro-about {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 450px minmax(0, 1fr);
     align-items: center;
-    max-width: 760px;
+    gap: 160px;
+    max-width: 1180px;
     margin: 0 auto;
     /* Same space above (to the first divider) and below (to the next one) */
     padding: 20px 40px 24px;
-    text-align: center;
+    text-align: left;
     scroll-margin-top: 64px
+}
+
+.home-intro-about-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start
+}
+
+/* Shows the top 60% of the arch (attic, clock, cornice, the top of the columns), reaching 130px
+   past its column; the text starts after it, separate. Fades out downwards, towards the text
+   and a little on the left. */
+.home-intro-about-media {
+    position: relative;
+    width: calc(100% + 130px);
+    margin-right: -130px;
+    aspect-ratio: 1151 / 820;
+    overflow: hidden;
+    -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 6%, #000 62%, rgb(0 0 0 / .55) 84%, transparent 100%),
+    linear-gradient(0deg, transparent 0, rgb(0 0 0 / .6) 16%, #000 42%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+    linear-gradient(90deg, transparent 0, #000 6%, #000 62%, rgb(0 0 0 / .55) 84%, transparent 100%),
+    linear-gradient(0deg, transparent 0, rgb(0 0 0 / .6) 16%, #000 42%);
+    mask-composite: intersect
+}
+
+/* Photo and line sketch have the same size and sit exactly on top of each other */
+.home-intro-about-arch {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1151 / 1367
+}
+
+.home-intro-about-arch-photo,
+.home-intro-about-arch-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%
+}
+
+/* 1. The pencil sketch draws itself one line after another, then fades away once the photo
+      has appeared. Soft gold graphite; the construction lines are fainter still. */
+.home-intro-about-arch-lines {
+    overflow: visible;
+    fill: none;
+    stroke: #a8854f;
+    /* In the arch's own units */
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-opacity: .8;
+    opacity: 0;
+    transition: opacity 2s ease 4.6s
+}
+
+.home-intro-about-arch-lines path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset .9s cubic-bezier(.45, .1, .3, 1) calc(var(--line) * 85ms)
+}
+
+.home-intro-about-arch-lines path.is-guide {
+    stroke-width: 1.6;
+    stroke-opacity: .32
+}
+
+.home-intro-about[data-reveal]:not(.is-revealed) .home-intro-about-arch-lines {
+    opacity: 1
+}
+
+.home-intro-about[data-reveal]:not(.is-revealed) .home-intro-about-arch-lines path {
+    stroke-dashoffset: 1
+}
+
+/* 2. When the sketch is finished, the photo of the arch slowly appears in its place */
+.home-intro-about-arch-photo {
+    opacity: .62;
+    /* Warm and soft, so it stays in the background */
+    filter: sepia(.5) saturate(1.1) hue-rotate(-4deg) contrast(.95) brightness(1.03);
+    transition: opacity 2.4s ease 4s
+}
+
+.home-intro-about[data-reveal]:not(.is-revealed) .home-intro-about-arch-photo {
+    opacity: 0
 }
 
 .muralis-home .home-intro-about-kicker {
@@ -1674,9 +1763,26 @@ h3) {
     }
 
     .home-intro-about {
+        grid-template-columns: 1fr;
+        gap: 8px;
         margin: 0 22px;
         padding: 16px 0 20px;
         border-top: 0
+    }
+
+    /* On phones the arch stands above the text */
+    .home-intro-about-media {
+        width: 100%;
+        max-width: 420px;
+        margin-right: 0;
+        justify-self: center;
+        /* The text is below, so both sides fade the same way */
+        -webkit-mask-image:
+        linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(0deg, transparent 0, rgb(0 0 0 / .6) 16%, #000 42%);
+        mask-image:
+        linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(0deg, transparent 0, rgb(0 0 0 / .6) 16%, #000 42%)
     }
 
     .muralis-home .home-intro-about p:not(.home-intro-about-kicker) {
