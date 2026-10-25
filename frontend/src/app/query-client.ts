@@ -10,6 +10,7 @@ function extractMessage(error: unknown): string {
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError(error, query) {
+      if (query.meta?.silent) return;
       toast.error(
         extractMessage(error) ??
         (query.meta?.errorMessage as string | undefined) ??
