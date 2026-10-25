@@ -8,7 +8,7 @@ const EXPIRED_SESSION = new Set(['login_required', 'consent_required', 'missing_
 export const getCurrentUser = async (
   auth: Auth0ContextInterface<User>
 ) => {
-  let authToken: string;
+  let authToken: string | undefined;
   try {
     authToken = await auth.getAccessTokenSilently();
   } catch (error) {
